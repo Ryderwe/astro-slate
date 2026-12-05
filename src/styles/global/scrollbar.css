@@ -1,0 +1,65 @@
+/*
+  Minimalist slim scrollbars for mouse and trackpad users; touch devices keep their native overlay bars.
+  Quiet at rest, revealing a clean thin thumb on hover or active scrolling (data-scroll-active).
+  Firefox receives a matching thin themed scrollbar via standard properties.
+*/
+
+@property --scrollbar-live {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(html, html :not(body))::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+    background: transparent;
+  }
+
+  :is(html, html :not(body))::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  :is(html, html :not(body))::-webkit-scrollbar-track {
+    margin: 4px;
+    background: transparent;
+  }
+
+  :is(html, html :not(body))::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    background: transparent padding-box;
+  }
+
+  :is(html[data-scroll-active], html :is([data-scroll-active], :hover):not(body)) {
+    --scrollbar-live: 1;
+  }
+
+  html :hover:not(body)::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted-foreground) / 0.32);
+  }
+
+  :is(html[data-scroll-active], html [data-scroll-active])::-webkit-scrollbar-thumb,
+  :is(html, html :not(body))::-webkit-scrollbar-thumb:hover,
+  :is(html, html :not(body))::-webkit-scrollbar-thumb:active {
+    background-color: hsl(var(--primary) / 0.65);
+  }
+
+  :is(html, html :not(body))::-webkit-scrollbar-thumb:hover,
+  :is(html, html :not(body))::-webkit-scrollbar-thumb:active {
+    border-width: 1.5px;
+    background-color: hsl(var(--primary) / 0.85);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    :where(:not(.scrollbar-hidden)) {
+      scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
+    }
+
+    :where(html[data-scroll-active], html :is([data-scroll-active], :hover):not(body, .scrollbar-hidden)) {
+      scrollbar-color: hsl(var(--primary) / 0.5) transparent;
+    }
+  }
+}

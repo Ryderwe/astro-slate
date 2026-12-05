@@ -1,0 +1,72 @@
+/* shadCN theme - https://ui.shadcn.com/themes */
+@layer base {
+  :root {
+    /* Cool slate neutrals paired with a crisp cobalt/indigo-blue accent. */
+    --background: 210 20% 98.5%;
+    --foreground: 222 47% 13%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 13%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 13%;
+
+    --primary: 221 76% 52%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 214 25% 94.5%;
+    --secondary-foreground: 222 47% 16%;
+
+    --muted: 214 25% 94.5%;
+    --muted-foreground: 215 16% 42%;
+
+    --accent: 214 32% 93%;
+    --accent-foreground: 222 47% 16%;
+
+    --destructive: 0 78% 54%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 214 20% 89%;
+    --input: 214 20% 89%;
+    --ring: 221 76% 52%;
+
+    --badge-primary: 222 72% 44%;
+
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    /* Midnight slate neutrals with luminous ocean-indigo accents; text kept below pure white to cut glare. */
+    --background: 222 26% 10%;
+    --foreground: 213 24% 92%;
+
+    --card: 222 24% 13%;
+    --card-foreground: 213 24% 92%;
+
+    --popover: 222 24% 14.5%;
+    --popover-foreground: 213 24% 92%;
+
+    --primary: 217 82% 62%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 220 20% 18.5%;
+    --secondary-foreground: 213 24% 95%;
+
+    --muted: 220 20% 18.5%;
+    --muted-foreground: 215 16% 64%;
+
+    --accent: 220 22% 21%;
+    --accent-foreground: 213 24% 95%;
+
+    --destructive: 0 62.8% 38%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 18% 22%;
+    --input: 220 18% 22%;
+    --ring: 217 82% 62%;
+
+    --badge-primary: 217 85% 68%;
+
+    --radius: 0.625rem;
+  }
+}

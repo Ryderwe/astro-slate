@@ -1,0 +1,129 @@
+@import "./reset.css";
+@import "tailwindcss" source("../../");
+@import "./utils.css";
+@source "../../../config";
+@config "../../../tailwind.config.mjs";
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  * {
+    @apply border-border;
+  }
+  button {
+    @apply cursor-pointer;
+  }
+
+  body {
+    overscroll-behavior-y: none;
+    /* Darken only the footer zone: a percentage would tint the sider beside long articles off the paper's colour. */
+    background: linear-gradient(to top, var(--gradient-bg-end) 0, var(--gradient-bg-start) 48rem) no-repeat bottom;
+    scroll-behavior: smooth;
+    letter-spacing: 0.02em;
+    color: hsl(var(--foreground));
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family:
+      -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+      "Noto Sans SC", sans-serif;
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.25);
+  }
+
+  /* Japanese pages: use Gen Jyuu Gothic P for correct JIS glyphs (fix #113) */
+  :lang(ja) {
+    font-family: "Gen Jyuu Gothic P", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  :lang(ja) :is(h1, h2, h3, h4, h5, h6) {
+    font-family: "Gen Jyuu Gothic P", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  html {
+    scrollbar-gutter: stable;
+    /* Darken only the footer zone: a percentage would tint the sider beside long articles off the paper's colour. */
+    background: linear-gradient(to top, var(--gradient-bg-end) 0, var(--gradient-bg-start) 48rem) no-repeat bottom;
+    overflow: auto;
+  }
+
+  @media (992px >= width) {
+    html {
+      scrollbar-gutter: auto;
+    }
+  }
+
+  /* After preflight, whose :-moz-focusring { outline: auto } would otherwise win in Firefox. */
+  :focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+  }
+
+  .scrollbar-hidden {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+/* utils */
+@layer components {
+  #site-header {
+    @apply relative translate-y-0 text-white transition-transform duration-300;
+
+    /* Pseudo-element for gradient background with opacity transition */
+    &::before {
+      content: "";
+      @apply pointer-events-none absolute inset-0 -z-1 bg-gradient-header opacity-0 transition-opacity duration-300 ease-out;
+    }
+
+    button,
+    a {
+      @apply shadow-text;
+      &::after {
+        transition-duration: 400ms;
+        @apply bg-white;
+      }
+    }
+    .nav-dropdown a {
+      text-shadow: none;
+    }
+  }
+  .clip-path-post-img-left {
+    clip-path: polygon(0 0, 92% 0%, 100% 100%, 0% 100%);
+  }
+  .clip-path-post-img-right {
+    clip-path: polygon(0 0%, 100% 0%, 100% 100%, 8% 100%);
+  }
+  .logo-text {
+    font-size: 1.375rem;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-align: center;
+    font-family:
+      -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-weight: 700;
+    color: currentColor;
+  }
+}
+
+#site-header.with-background .logo-text {
+  color: hsl(var(--foreground));
+  text-shadow: none;
+}

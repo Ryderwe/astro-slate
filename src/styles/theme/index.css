@@ -1,0 +1,82 @@
+:root {
+  --gradient-bg-start: #f8fafc;
+  --gradient-bg-end: #eef2f6;
+  --gradient-bg: linear-gradient(180deg, var(--gradient-bg-start) 10%, var(--gradient-bg-end) 100%);
+  --gradient-pink: linear-gradient(279deg, #3b82f6 0%, #2563eb 100%);
+  --gradient-header: linear-gradient(-225deg, #f8fafc 0, #e2e8f0 100%);
+
+  /* shoka migrate */
+  --box-bg-shadow: rgba(15, 23, 42, 0.08);
+  --grey-1-a5: rgba(248, 250, 252, 0.72);
+  --gradient-shoka-button-start: #2563eb;
+  --gradient-shoka-button-end: #4f46e5;
+  --gradient-shoka-button: linear-gradient(
+    to right,
+    var(--gradient-shoka-button-start) 0,
+    var(--gradient-shoka-button-end) 100%
+  );
+  --shoka-blue: 204 80% 48%;
+  --grey-4: 215 14% 72%;
+  --color-pink: #2563eb;
+  --color-pink-a3: rgba(37, 99, 235, 0.25);
+
+  /* Shoka container/effect colors (primary uses --primary from shadcn theme) */
+  --shoka-default: 215 16% 42%;
+  --shoka-info: 210 100% 46%;
+  --shoka-success: 152 68% 36%;
+  --shoka-warning: 38 92% 44%;
+  --shoka-danger: 0 78% 54%;
+
+  /* Named text colors — adapted for light/dark mode readability */
+  --color-red: #dc2626;
+  --color-pink-text: #2563eb;
+  --color-orange: #d97706;
+  --color-yellow: #ca8a04;
+  --color-green: #16a34a;
+  --color-aqua: #0d9488;
+  --color-blue: #2563eb;
+  --color-purple: #7c3aed;
+  --color-grey: #64748b;
+}
+
+.dark {
+  --gradient-bg-start: #12161f;
+  --gradient-bg-end: #0d1017;
+  --gradient-bg: linear-gradient(180deg, var(--gradient-bg-start) 10%, var(--gradient-bg-end) 100%);
+  --gradient-pink: linear-gradient(279deg, #60a5fa 0%, #4f46e5 100%);
+  --gradient-header: linear-gradient(-225deg, #161b26 0, #1c2333 100%);
+
+  /* shoka migrate */
+  --box-bg-shadow: rgba(2, 6, 23, 0.55);
+  --grey-1-a5: rgba(18, 22, 31, 0.65);
+
+  --gradient-shoka-button-start: #3b82f6;
+  --gradient-shoka-button-end: #6366f1;
+  --gradient-shoka-button: linear-gradient(
+    to right,
+    var(--gradient-shoka-button-start) 0,
+    var(--gradient-shoka-button-end) 100%
+  );
+  --shoka-blue: 204 86% 68%;
+  --grey-4: 215 14% 46%;
+  --color-pink: #60a5fa;
+  --color-pink-a3: rgba(59, 130, 246, 0.28);
+
+  /* Shoka container/effect colors (dark mode) */
+  --shoka-default: 215 16% 60%;
+  --shoka-info: 210 92% 65%;
+  --shoka-success: 152 68% 48%;
+  --shoka-warning: 42 96% 56%;
+  --shoka-danger: 0 84% 66%;
+
+  /* Named text colors — brighter for dark backgrounds */
+  --color-red: #f87171;
+  --color-pink-text: #60a5fa;
+  --color-orange: #fbbf24;
+  --color-yellow: #facc15;
+  --color-green: #4ade80;
+  --color-aqua: #2dd4bf;
+  --color-blue: #60a5fa;
+  --color-purple: #a78bfa;
+  --color-grey: #94a3b8;
+}

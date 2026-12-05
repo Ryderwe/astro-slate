@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 48" fill="none">
+  <rect x="4" y="8" width="32" height="32" rx="8" fill="#2563EB"/>
+  <path d="M14 29L20 17L26 29" stroke="#FFFFFF" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="20" cy="26" r="2" fill="#93C5FD"/>
+  <text x="48" y="31" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.03em">TECHLOG</text>
+</svg>

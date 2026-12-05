@@ -1,0 +1,186 @@
+---
+import HomeSider from '@components/layout/HomeSider.astro';
+import Cover from '@components/ui/cover/Cover.astro';
+import Layout from '@layouts/Layout.astro';
+import TwoColumnLayout from '@layouts/TwoColumnLayout.astro';
+import { Icon } from 'astro-icon/components';
+import { defaultLocale, getHtmlLang, localeList, localizedPath, t } from '@/i18n';
+
+// Static hosts serve a single /404.html for every unknown URL, so this page cannot be
+// pre-rendered per locale. It ships the default locale and re-localizes itself from
+// the requested pathname on load (see the inline script at the end of the template).
+const locale = defaultLocale;
+const title = `404 - ${t(locale, 'notFound.title')}`;
+const description = t(locale, 'notFound.description');
+
+const localeCopy = Object.fromEntries(
+  localeList.map((loc) => [
+    loc,
+    {
+      htmlLang: getHtmlLang(loc),
+      title: `404 - ${t(loc, 'notFound.title')}`,
+      heading: t(loc, 'notFound.title'),
+      message: t(loc, 'notFound.message'),
+      backHome: t(loc, 'notFound.backHome'),
+      browseArchives: t(loc, 'notFound.browseArchives'),
+      homeHref: localizedPath('/', loc),
+      archivesHref: localizedPath('/archives', loc),
+    },
+  ]),
+);
+---
+
+<Layout locale={locale} title={title} description={description}>
+  <TwoColumnLayout>
+    <Cover compact slot="cover" title="404" />
+    <HomeSider slot="sider" />
+    <section class="not-found-panel shadow-box">
+      <div class="not-found-code" aria-hidden="true">
+        <span>4</span>
+        <span class="not-found-zero">0</span>
+        <span>4</span>
+      </div>
+      <div class="not-found-divider" aria-hidden="true"></div>
+      <h2 class="not-found-heading" data-nf-text="heading">{t(locale, 'notFound.title')}</h2>
+      <p class="not-found-message" data-nf-text="message">{t(locale, 'notFound.message')}</p>
+
+      <div class="not-found-actions">
+        <a href={localizedPath('/', locale)} class="action-btn home-btn" data-nf-link="home">
+          <Icon name="ri:home-4-line" class="size-4" />
+          <span data-nf-text="backHome">{t(locale, 'notFound.backHome')}</span>
+        </a>
+        <a href={localizedPath('/archives', locale)} class="action-btn archive-btn" data-nf-link="archives">
+          <Icon name="ri:archive-2-line" class="size-4" />
+          <span data-nf-text="browseArchives">{t(locale, 'notFound.browseArchives')}</span>
+        </a>
+      </div>
+    </section>
+
+    <script is:inline define:vars={{ localeCopy, defaultLocale }}>
+      // The single pre-rendered 404.html must serve every locale, so resolve the locale
+      // from the requested pathname and swap in the matching copy.
+      (function () {
+        function localize() {
+          var segment = window.location.pathname.split('/').filter(Boolean)[0];
+          var copy = localeCopy[segment && segment !== defaultLocale ? segment : defaultLocale];
+          if (!copy) return;
+          document.title = copy.title;
+          document.documentElement.lang = copy.htmlLang;
+          for (var node of document.querySelectorAll('[data-nf-text]')) {
+            node.textContent = copy[node.dataset.nfText];
+          }
+          for (var link of document.querySelectorAll('[data-nf-link]')) {
+            link.setAttribute('href', copy[link.dataset.nfLink + 'Href']);
+          }
+        }
+
+        localize();
+        document.addEventListener('astro:page-load', localize);
+      })();
+    </script>
+
+    <style>
+      .not-found-panel {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 4.5rem 2rem;
+        border-radius: 0.75rem;
+        background: hsl(var(--card));
+        text-align: center;
+      }
+
+      .not-found-code {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.25rem;
+        font-size: clamp(4.5rem, 11vw, 7.5rem);
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+        letter-spacing: -0.05em;
+        color: hsl(var(--foreground));
+        user-select: none;
+      }
+
+      .not-found-zero {
+        background-image: var(--gradient-shoka-button);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .not-found-divider {
+        width: 3rem;
+        height: 2px;
+        margin: 1.5rem 0;
+        border-radius: 9999px;
+        background: hsl(var(--primary) / 0.45);
+      }
+
+      .not-found-heading {
+        font-size: 1.375rem;
+        font-weight: 700;
+        color: hsl(var(--foreground));
+      }
+
+      .not-found-message {
+        margin-top: 0.5rem;
+        max-width: 28rem;
+        font-size: 0.9375rem;
+        line-height: 1.7;
+        color: hsl(var(--muted-foreground));
+      }
+
+      .not-found-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+        margin-top: 2rem;
+      }
+
+      .action-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.6875rem 1.375rem;
+        border-radius: 0.625rem;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition:
+          transform 200ms var(--ease-out-quart),
+          box-shadow 200ms var(--ease-out-quart),
+          background-color 200ms var(--ease-out-quart),
+          border-color 200ms var(--ease-out-quart);
+      }
+
+      .home-btn {
+        background-image: var(--gradient-shoka-button);
+        color: hsl(var(--primary-foreground));
+        box-shadow: 0 6px 16px -8px hsl(var(--primary) / 0.55);
+      }
+
+      .home-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 20px -8px hsl(var(--primary) / 0.65);
+      }
+
+      .archive-btn {
+        border: 1px solid hsl(var(--border));
+        background: hsl(var(--muted) / 0.45);
+        color: hsl(var(--foreground));
+      }
+
+      .archive-btn:hover {
+        border-color: hsl(var(--primary) / 0.45);
+        background: hsl(var(--primary) / 0.08);
+        color: hsl(var(--primary));
+        transform: translateY(-1px);
+      }
+    </style>
+  </TwoColumnLayout>
+</Layout>
