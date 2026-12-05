@@ -5,6 +5,7 @@ import { parseDateInSiteTimezone, reinterpretUtcAsTimezone } from '@lib/date';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import type { BlogSchema, BlogSchemaInput } from 'types/blog';
+import type { NoteSchema } from 'types/note';
 
 /**
  * Custom date schema that parses date strings in the site's configured timezone.
@@ -76,6 +77,28 @@ const blogCollection = defineCollection({
   }) satisfies z.ZodType<BlogSchema, BlogSchemaInput>,
 });
 
+const noteImageSchema = z.union([
+  z.string(),
+  z.object({
+    src: z.string(),
+    alt: z.string().optional(),
+  }),
+]);
+
+const notesCollection = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/notes' }),
+  schema: z.object({
+    date: dateInSiteTimezone,
+    images: z.array(noteImageSchema).max(9).optional(),
+    tags: z.array(z.string()).optional(),
+    location: z.string().optional(),
+    mood: z.string().optional(),
+    pinned: z.boolean().optional(),
+    draft: z.boolean().optional(),
+  }) satisfies z.ZodType<NoteSchema, unknown>,
+});
+
 export const collections = {
   blog: blogCollection,
+  notes: notesCollection,
 };

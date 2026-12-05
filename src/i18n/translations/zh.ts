@@ -35,6 +35,7 @@ export const uiStrings = {
   'nav.about': '关于',
   'nav.music': '歌单',
   'nav.weekly': '周刊',
+  'nav.notes': '随手记',
   'nav.bangumi': '追番',
 
   // ── Common ──────────────────────────────────────────────────
@@ -453,6 +454,17 @@ export const uiStrings = {
   'bangumi.noItems': '暂无收藏',
   'bangumi.error': '加载失败，请稍后重试',
   'bangumi.retry': '重试',
+
+  // ── Notes (随手记) ───────────────────────────────────────────
+  'notes.title': '随手记',
+  'notes.description': '记录日常随想、工程灵感与片段瞬间',
+  'notes.countUnit': '条随手记',
+  'notes.filterByTag': '按标签筛选随手记',
+  'notes.copyLink': '复制动态链接',
+  'notes.empty': '暂无随手记内容',
+  'notes.latestAria': '查看最新随手记',
+  'notes.imageOnly': '分享了一组图片',
+  'notes.photoCount': '{count} 张图片',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': '碎碎念',

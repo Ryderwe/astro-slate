@@ -569,6 +569,10 @@ navigation:
     nameKey: nav.weekly
     path: /weekly
     icon: ri:newspaper-line
+  - name: 随手记
+    nameKey: nav.notes
+    path: /notes
+    icon: ri:chat-quote-line
   # Optional explicit Moments position. When omitted, enabled Moments is inserted after Archives.
   # - feature: moments
   #   icon: ri:chat-smile-3-fill

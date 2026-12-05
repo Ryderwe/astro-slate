@@ -1,0 +1,80 @@
+---
+import PageIntro from '@components/common/PageIntro.astro';
+import HomeSider from '@components/layout/HomeSider.astro';
+import NoteCard from '@components/notes/NoteCard.astro';
+import Cover from '@components/ui/cover/Cover.astro';
+import { Layout, TwoColumnLayout } from '@layouts/index';
+import { siteConfig } from '@lib/config/site';
+import { collectNoteTags, getVisibleNotes } from '@lib/content/notes';
+import { Icon } from 'astro-icon/components';
+import { defaultLocale, localizedPath, t } from '@/i18n';
+
+interface Props {
+  locale?: string;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const notes = await getVisibleNotes();
+const tags = collectNoteTags(notes);
+const rssPath = localizedPath('/notes/rss.xml', locale);
+const rssFeeds = [
+  { href: new URL(rssPath, Astro.site).href, title: `${t(locale, 'notes.title')} | ${siteConfig.title}` },
+  { href: new URL(localizedPath('/rss.xml', locale), Astro.site).href, title: siteConfig.title },
+];
+
+const stats = [
+  { value: notes.length, label: t(locale, 'notes.countUnit') },
+  ...(tags.length > 0 ? [{ value: tags.length, label: t(locale, 'index.tags') }] : []),
+];
+---
+
+<Layout
+  locale={locale}
+  title={`${t(locale, 'notes.title')} | ${siteConfig.title}`}
+  description={t(locale, 'notes.description')}
+  rssFeeds={rssFeeds}
+>
+  <TwoColumnLayout showPostFooter={false}>
+    <Cover compact slot="cover" title={t(locale, 'notes.title')} />
+    <HomeSider slot="sider" />
+    <div class="index-surface shadow-box" data-notes-root>
+      <PageIntro stats={stats}>
+        <div class="notes-toolbar" slot="tools">
+          {tags.length > 0 && (
+            <div class="index-tabs index-tabs-quiet" role="group" aria-label={t(locale, 'notes.filterByTag')}>
+              <button type="button" data-note-tag-filter="" aria-pressed="true">
+                {t(locale, 'tag.all')}<sup>{notes.length}</sup>
+              </button>
+              {tags.map(({ tag, count }) => (
+                <button type="button" data-note-tag-filter={tag} aria-pressed="false">
+                  #{tag}<sup>{count}</sup>
+                </button>
+              ))}
+            </div>
+          )}
+          <a href={rssPath} class="notes-rss-link" target="_blank" rel="noopener noreferrer">
+            <Icon name="ri:rss-line" class="size-3.5" aria-hidden="true" />
+            <span>RSS</span>
+          </a>
+        </div>
+      </PageIntro>
+
+      {notes.length > 0 ? (
+        <div class="notes-feed">
+          {notes.map((note) => <NoteCard note={note} locale={locale} />)}
+        </div>
+      ) : null}
+
+      <p class="notes-empty" data-notes-empty hidden={notes.length > 0}>
+        {t(locale, 'notes.empty')}
+      </p>
+    </div>
+  </TwoColumnLayout>
+</Layout>
+
+<script>
+  import { setupNotesPage } from '@lib/notes-interactions';
+
+  if (document.readyState !== 'loading') setupNotesPage();
+  document.addEventListener('astro:page-load', setupNotesPage);
+</script>

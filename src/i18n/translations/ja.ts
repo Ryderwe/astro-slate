@@ -40,6 +40,7 @@ export const uiStrings: UIStrings = {
   'nav.about': 'ブログについて',
   'nav.music': '音楽',
   'nav.weekly': '週刊',
+  'nav.notes': 'メモ',
   'nav.bangumi': 'オタ活の記録',
 
   // ── 一般 ──────────────────────────────────────────────────
@@ -457,6 +458,17 @@ export const uiStrings: UIStrings = {
   'bangumi.noItems': 'コレクションがありません',
   'bangumi.error': '読み込みに失敗しました。もう一度お試しください。',
   'bangumi.retry': '再試行',
+
+  // ── Notes ──────────────────────────────────────────────────
+  'notes.title': 'メモ',
+  'notes.description': '日々の気づきや短い記録',
+  'notes.countUnit': '件のメモ',
+  'notes.filterByTag': 'タグでメモを絞り込む',
+  'notes.copyLink': 'リンクをコピー',
+  'notes.empty': 'まだメモがありません',
+  'notes.latestAria': '最新のメモを見る',
+  'notes.imageOnly': '写真を共有しました',
+  'notes.photoCount': '{count} 枚の写真',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': 'つぶやき',

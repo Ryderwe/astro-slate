@@ -1,0 +1,38 @@
+---
+import { extractNoteExcerpt, formatNoteAnchorId, getLatestNote, normalizeNoteImages } from '@lib/content/notes';
+import { displayDate } from '@lib/date';
+import { Icon } from 'astro-icon/components';
+import { localizedPath, t } from '@/i18n';
+
+interface Props {
+  locale: string;
+}
+
+const { locale } = Astro.props;
+const latestNote = await getLatestNote();
+const excerpt = latestNote ? extractNoteExcerpt(latestNote.body, 90) : '';
+const imageCount = latestNote ? normalizeNoteImages(latestNote.data.images).length : 0;
+const targetHref = latestNote
+  ? `${localizedPath('/notes', locale)}#${formatNoteAnchorId(latestNote.id)}`
+  : localizedPath('/notes', locale);
+---
+
+{latestNote && (
+  <a href={targetHref} class="latest-note-ticker motion-rise" aria-label={t(locale, 'notes.latestAria')}>
+    <span class="latest-note-label">
+      <span class="latest-note-dot" aria-hidden="true"></span>
+      {t(locale, 'notes.title')}
+    </span>
+    <span class="latest-note-text">{excerpt || t(locale, 'notes.imageOnly')}</span>
+    <span class="latest-note-meta">
+      {imageCount > 0 && (
+        <span class="latest-note-photos" aria-label={t(locale, 'notes.photoCount', { count: imageCount })}>
+          <Icon name="ri:image-line" class="size-3.5" aria-hidden="true" />
+          {imageCount}
+        </span>
+      )}
+      <time datetime={latestNote.data.date.toISOString()}>{displayDate.date(latestNote.data.date).slice(5)}</time>
+      <Icon name="ri:arrow-right-s-line" class="latest-note-arrow" aria-hidden="true" />
+    </span>
+  </a>
+)}

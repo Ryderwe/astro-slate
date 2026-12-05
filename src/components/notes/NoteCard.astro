@@ -1,0 +1,137 @@
+---
+import { render } from 'astro:content';
+import ResponsiveImage from '@components/common/ResponsiveImage.astro';
+import { siteConfig } from '@constants/site-config';
+import { formatNoteAnchorId, getNoteImageGridLayout, normalizeNoteImages } from '@lib/content/notes-utils';
+import { displayDate } from '@lib/date';
+import { getLqipStyle } from '@lib/lqip';
+import { Icon } from 'astro-icon/components';
+import { t } from '@/i18n';
+import type { NoteEntry } from '@/types/note';
+
+interface Props {
+  note: NoteEntry;
+  locale: string;
+}
+
+const { note, locale } = Astro.props;
+const { Content } = await render(note);
+const images = normalizeNoteImages(note.data.images);
+const gridLayout = getNoteImageGridLayout(images.length);
+const anchorId = formatNoteAnchorId(note.id);
+const avatar = siteConfig.avatar ?? '/img/avatar.webp';
+const tags = (note.data.tags ?? []).map((tag) => tag.trim()).filter(Boolean);
+const isDraft = import.meta.env.DEV && note.data.draft === true;
+const copyLabel = t(locale, 'notes.copyLink');
+const copiedLabel = t(locale, 'common.copied');
+---
+
+<article
+  id={anchorId}
+  class="note-card motion-reveal"
+  data-note-card
+  data-note-tags={tags.join('|')}
+>
+  <div class="note-avatar" style={getLqipStyle(avatar)}>
+    <ResponsiveImage
+      src={avatar}
+      maxWidth={128}
+      sizes="44px"
+      alt={`${siteConfig.name ?? ''} avatar`}
+      width="44"
+      height="44"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+
+  <div class="note-main">
+    <header class="note-header">
+      <div class="note-author-group">
+        <span class="note-author">{siteConfig.name}</span>
+        {note.data.pinned && (
+          <span class="note-badge note-badge-pinned">
+            <Icon name="ri:pushpin-2-line" class="size-3" aria-hidden="true" />
+            {t(locale, 'post.pinned')}
+          </span>
+        )}
+        {note.data.mood && (
+          <span class="note-badge note-badge-mood">{note.data.mood}</span>
+        )}
+        {isDraft && (
+          <span class="note-badge note-badge-draft">{t(locale, 'post.draft')}</span>
+        )}
+      </div>
+
+      <div class="note-time-group">
+        <time datetime={note.data.date.toISOString()}>{displayDate.datetime(note.data.date)}</time>
+        <button
+          type="button"
+          class="note-copy-link"
+          data-note-copy-link={`#${anchorId}`}
+          data-copy-label={copyLabel}
+          data-copied-label={copiedLabel}
+          aria-label={copyLabel}
+          title={copyLabel}
+        >
+          <Icon name="ri:link" class="size-3.5" aria-hidden="true" />
+        </button>
+      </div>
+    </header>
+
+    <div class="note-body">
+      <Content />
+    </div>
+
+    {images.length > 0 && (
+      <div class="note-media" data-layout={gridLayout} data-note-gallery>
+        {images.map((img, index) => (
+          <button
+            type="button"
+            class="note-media-item"
+            style={getLqipStyle(img.src)}
+            data-note-media-item
+            data-index={index}
+            data-src={img.src}
+            data-alt={img.alt}
+            aria-label={img.alt || t(locale, 'image.preview')}
+          >
+            <ResponsiveImage
+              src={img.src}
+              maxWidth={images.length === 1 ? 800 : 480}
+              sizes={images.length === 1 ? '(max-width: 767px) 85vw, 384px' : '(max-width: 767px) 28vw, 160px'}
+              alt={img.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          </button>
+        ))}
+      </div>
+    )}
+
+    {(note.data.location || tags.length > 0) && (
+      <footer class="note-footer">
+        {note.data.location && (
+          <span class="note-location">
+            <Icon name="ri:map-pin-2-line" class="size-3.5" aria-hidden="true" />
+            {note.data.location}
+          </span>
+        )}
+        {tags.length > 0 && (
+          <div class="note-tags">
+            {tags.map((tag) => (
+              <button
+                type="button"
+                class="note-tag-chip"
+                data-note-tag-filter={tag}
+                aria-pressed="false"
+              >
+                #{tag}
+              </button>
+            ))}
+          </div>
+        )}
+      </footer>
+    )}
+  </div>
+</article>

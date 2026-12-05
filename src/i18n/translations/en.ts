@@ -36,6 +36,7 @@ export const uiStrings: UIStrings = {
   'nav.about': 'About',
   'nav.music': 'Music',
   'nav.weekly': 'Weekly',
+  'nav.notes': 'Notes',
   'nav.bangumi': 'Bangumi',
 
   // ── Common ──────────────────────────────────────────────────
@@ -455,6 +456,17 @@ export const uiStrings: UIStrings = {
   'bangumi.noItems': 'No collections',
   'bangumi.error': 'Failed to load, please try again',
   'bangumi.retry': 'Retry',
+
+  // ── Notes ──────────────────────────────────────────────────
+  'notes.title': 'Notes',
+  'notes.description': 'Short thoughts, engineering snippets, and everyday moments',
+  'notes.countUnit': 'notes',
+  'notes.filterByTag': 'Filter notes by tag',
+  'notes.copyLink': 'Copy link',
+  'notes.empty': 'No notes yet',
+  'notes.latestAria': 'View latest note',
+  'notes.imageOnly': 'Shared photos',
+  'notes.photoCount': '{count} photos',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': 'Moments',

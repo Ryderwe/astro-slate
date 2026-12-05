@@ -38,6 +38,7 @@ export const uiStrings = {
   'nav.about': '소개',
   'nav.music': '플레이리스트',
   'nav.weekly': '주간지',
+  'nav.notes': '짧은 기록',
   'nav.bangumi': '감상 기록',
 
   // ── Common ──────────────────────────────────────────────────
@@ -455,6 +456,17 @@ export const uiStrings = {
   'bangumi.noItems': '등록된 항목이 없어요',
   'bangumi.error': '불러오기 실패, 나중에 다시 시도해 주세요',
   'bangumi.retry': '재시도',
+
+  // ── Notes ──────────────────────────────────────────────────
+  'notes.title': '짧은 기록',
+  'notes.description': '일상의 생각과 짧은 메모를 남기는 공간',
+  'notes.countUnit': '개의 기록',
+  'notes.filterByTag': '태그로 기록 필터링',
+  'notes.copyLink': '링크 복사',
+  'notes.empty': '아직 작성된 기록이 없습니다',
+  'notes.latestAria': '최신 기록 보기',
+  'notes.imageOnly': '사진을 공유했습니다',
+  'notes.photoCount': '사진 {count}장',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': '모먼트',

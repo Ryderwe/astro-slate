@@ -1,0 +1,14 @@
+---
+import { getLocaleStaticPaths } from '../../_shared/utils';
+import NotesPage from '../../notes/index.astro';
+
+export const getStaticPaths = getLocaleStaticPaths;
+
+interface Props {
+  locale: string;
+}
+
+const { locale } = Astro.props;
+---
+
+<NotesPage locale={locale} />

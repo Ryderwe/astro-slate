@@ -16,6 +16,7 @@ export const RESERVED_ROUTES = new Set([
   'archives',
   'bangumi',
   'music',
+  'notes',
   'editor',
   '404',
   // Special files
