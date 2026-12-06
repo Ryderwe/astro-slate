@@ -45,6 +45,7 @@ export const uiStrings: UIStrings = {
   'nav.reading': '読書・映画',
   'nav.now': 'いま (Now)',
   'nav.uses': 'ツール (Uses)',
+  'nav.editor': '執筆ルーム',
   'nav.bangumi': 'オタ活の記録',
 
   // ── 一般 ──────────────────────────────────────────────────
@@ -521,6 +522,16 @@ export const uiStrings: UIStrings = {
   'uses.itemsUnit': '項目',
   'uses.empty': 'ツール一覧はまだ設定されていません',
   'uses.footnote': '開発者コミュニティの /uses ページに着想を得ています:',
+
+  // Command Palette (Cmd/Ctrl + K)
+  'command.group.navigation': 'クイック移動',
+  'command.group.actions': 'クイック操作',
+  'command.group.language': '言語を切り替え',
+  'command.toggleTheme': 'ライト / ダークモード切替',
+  'command.copyUrl': '現在のページURLをコピー',
+  'command.scrollTop': 'ページ先頭へ戻る',
+  'command.urlCopied': 'URLをコピーしました',
+  'command.themeSwitched': 'テーマを切り替えました',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': 'つぶやき',

@@ -43,6 +43,7 @@ export const uiStrings = {
   'nav.reading': '독서·영화',
   'nav.now': '지금 (Now)',
   'nav.uses': '장비·도구 (Uses)',
+  'nav.editor': '글쓰기 공간',
   'nav.bangumi': '감상 기록',
 
   // ── Common ──────────────────────────────────────────────────
@@ -519,6 +520,16 @@ export const uiStrings = {
   'uses.itemsUnit': '개 도구',
   'uses.empty': '등록된 도구 목록이 없습니다',
   'uses.footnote': '개발자 커뮤니티의 /uses 페이지에서 영감을 받았습니다:',
+
+  // Command Palette (Cmd/Ctrl + K)
+  'command.group.navigation': '빠른 이동',
+  'command.group.actions': '빠른 작업',
+  'command.group.language': '언어 전환',
+  'command.toggleTheme': '라이트 / 다크 모드 전환',
+  'command.copyUrl': '현재 페이지 링크 복사',
+  'command.scrollTop': '맨 위로 이동',
+  'command.urlCopied': '페이지 링크를 복사했습니다',
+  'command.themeSwitched': '테마가 전환되었습니다',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': '모먼트',

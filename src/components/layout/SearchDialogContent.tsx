@@ -13,12 +13,14 @@ import { useTranslation } from '@hooks/useTranslation';
 import { useStore } from '@nanostores/react';
 import { $isSearchOpen, closeModal } from '@store/modal';
 import { AnimatePresence, m } from 'motion/react';
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
+import CommandPaletteSection from './CommandPaletteSection';
 
 export default function SearchDialogContent() {
   const shouldReduceMotion = useMotionLevel() === 'reduced';
   const { t } = useTranslation();
   const isOpen = useStore($isSearchOpen);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
 
   // Dispatch events for search component portal
   useEffect(() => {
@@ -76,10 +78,11 @@ export default function SearchDialogContent() {
                   transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.2 }}
                 >
                   <m.div
+                    ref={dialogRef}
                     role="dialog"
                     aria-modal="true"
                     aria-label={t('search.dialogTitle')}
-                    className="search-dialog relative w-full max-w-2xl overflow-hidden rounded-2xl bg-gradient-start text-foreground shadow-[0_2rem_4rem_-1.5rem_rgb(233_84_107/0.35),0_0.75rem_1.5rem_-0.75rem_rgb(20_10_28/0.3)] ring-1 ring-primary/15"
+                    className="search-dialog relative w-full max-w-2xl overflow-hidden rounded-2xl bg-gradient-start text-foreground shadow-[0_2rem_4rem_-1.5rem_rgb(37_99_235/0.24),0_0.75rem_1.5rem_-0.75rem_rgb(15_23_42/0.35)] ring-1 ring-primary/15"
                     initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.98, y: -12 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={
@@ -91,6 +94,7 @@ export default function SearchDialogContent() {
                   >
                     {/* The Pagefind searchbox is moved in here: its input is the header row, results flow below. */}
                     <div id="search-dialog-container" />
+                    <CommandPaletteSection dialogRef={dialogRef} />
 
                     <button
                       type="button"

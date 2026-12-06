@@ -41,6 +41,7 @@ export const uiStrings: UIStrings = {
   'nav.reading': 'Reading',
   'nav.now': 'Now',
   'nav.uses': 'Uses',
+  'nav.editor': 'Writing Room',
   'nav.bangumi': 'Bangumi',
 
   // ── Common ──────────────────────────────────────────────────
@@ -519,6 +520,16 @@ export const uiStrings: UIStrings = {
   'uses.itemsUnit': 'tools',
   'uses.empty': 'No tools configured yet',
   'uses.footnote': 'Inspired by the developer /uses movement:',
+
+  // Command Palette (Cmd/Ctrl + K)
+  'command.group.navigation': 'Navigation',
+  'command.group.actions': 'Quick Actions',
+  'command.group.language': 'Switch Language',
+  'command.toggleTheme': 'Toggle Light / Dark Mode',
+  'command.copyUrl': 'Copy Current Page URL',
+  'command.scrollTop': 'Scroll to Top',
+  'command.urlCopied': 'Page URL copied',
+  'command.themeSwitched': 'Theme switched',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': 'Moments',

@@ -40,6 +40,7 @@ export const uiStrings = {
   'nav.reading': '书影',
   'nav.now': '近况',
   'nav.uses': '装备与工具',
+  'nav.editor': '写作室',
   'nav.bangumi': '追番',
 
   // ── Common ──────────────────────────────────────────────────
@@ -517,6 +518,16 @@ export const uiStrings = {
   'uses.itemsUnit': '项装备',
   'uses.empty': '暂未配置装备清单',
   'uses.footnote': '灵感来自开发者社区的 /uses 清单：',
+
+  // Command Palette (Cmd/Ctrl + K)
+  'command.group.navigation': '快速跳转',
+  'command.group.actions': '快捷操作',
+  'command.group.language': '切换语言',
+  'command.toggleTheme': '切换浅色 / 深色模式',
+  'command.copyUrl': '复制当前页面链接',
+  'command.scrollTop': '返回页面顶部',
+  'command.urlCopied': '页面链接已复制',
+  'command.themeSwitched': '主题模式已切换',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': '碎碎念',
