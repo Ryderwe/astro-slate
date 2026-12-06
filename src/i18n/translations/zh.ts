@@ -529,6 +529,12 @@ export const uiStrings = {
   'uses.itemsUnit': '项装备',
   'uses.empty': '暂未配置装备清单',
   'uses.footnote': '灵感来自开发者社区的 /uses 清单：',
+  'uses.totalSpent': '设备总投入',
+  'uses.totalDaily': '装备合计日均',
+  'uses.daysUsed': '已用 {days} 天',
+  'uses.dailyCost': '日均 {amount}/天',
+  'uses.perDay': '{amount}/天',
+  'uses.purchasedOn': '购于 {date}',
 
   // Command Palette (Cmd/Ctrl + K)
   'command.group.navigation': '快速跳转',

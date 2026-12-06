@@ -533,6 +533,12 @@ export const uiStrings: UIStrings = {
   'uses.itemsUnit': '項目',
   'uses.empty': 'ツール一覧はまだ設定されていません',
   'uses.footnote': '開発者コミュニティの /uses ページに着想を得ています:',
+  'uses.totalSpent': '総投資額',
+  'uses.totalDaily': '合計日割り',
+  'uses.daysUsed': '使用 {days} 日',
+  'uses.dailyCost': '日額 {amount}/日',
+  'uses.perDay': '{amount}/日',
+  'uses.purchasedOn': '購入日: {date}',
 
   // Command Palette (Cmd/Ctrl + K)
   'command.group.navigation': 'クイック移動',

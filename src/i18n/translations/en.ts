@@ -531,6 +531,12 @@ export const uiStrings: UIStrings = {
   'uses.itemsUnit': 'tools',
   'uses.empty': 'No tools configured yet',
   'uses.footnote': 'Inspired by the developer /uses movement:',
+  'uses.totalSpent': 'Total Spent',
+  'uses.totalDaily': 'Combined Daily Cost',
+  'uses.daysUsed': '{days} days used',
+  'uses.dailyCost': '{amount}/day',
+  'uses.perDay': '{amount}/day',
+  'uses.purchasedOn': 'Purchased on {date}',
 
   // Command Palette (Cmd/Ctrl + K)
   'command.group.navigation': 'Navigation',

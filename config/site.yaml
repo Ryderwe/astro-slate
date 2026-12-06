@@ -1014,6 +1014,7 @@ now:
 
 # =============================================================================
 # Uses Page (/uses) — Hardware, software & daily workflow (inspired by uses.tech)
+# 可选资产统计字段：price（购入价）、currency（默认 ¥）、purchasedAt（YYYY-MM-DD）、retiredAt（可选退役日期）
 # =============================================================================
 uses:
   updated: '2026-12-06'
@@ -1024,10 +1025,16 @@ uses:
       items:
         - name: MacBook Pro (Apple Silicon)
           detail: 主力开发机，静音且续航稳定
+          price: 15999
+          purchasedAt: '2024-03-15'
         - name: 4K IPS 外接显示器
           detail: 高 DPI 文本清晰，长时间阅读与写代码更护眼
+          price: 2699
+          purchasedAt: '2024-05-01'
         - name: 客制化机械键盘
           detail: 线性静音轴，兼顾手感与低噪音
+          price: 899
+          purchasedAt: '2024-08-20'
     - title: 编辑器与终端
       icon: ri:terminal-box-line
       items:

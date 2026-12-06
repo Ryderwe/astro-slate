@@ -805,6 +805,10 @@ export interface UsesItem {
   name: string;
   detail?: string;
   link?: string;
+  price?: number;
+  currency?: string;
+  purchasedAt?: string;
+  retiredAt?: string;
 }
 
 export interface UsesGroup {

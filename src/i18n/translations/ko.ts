@@ -531,6 +531,12 @@ export const uiStrings = {
   'uses.itemsUnit': '개 도구',
   'uses.empty': '등록된 도구 목록이 없습니다',
   'uses.footnote': '개발자 커뮤니티의 /uses 페이지에서 영감을 받았습니다:',
+  'uses.totalSpent': '총 구매액',
+  'uses.totalDaily': '합계 일평균',
+  'uses.daysUsed': '{days}일 사용',
+  'uses.dailyCost': '일평균 {amount}/일',
+  'uses.perDay': '{amount}/일',
+  'uses.purchasedOn': '구매일: {date}',
 
   // Command Palette (Cmd/Ctrl + K)
   'command.group.navigation': '빠른 이동',

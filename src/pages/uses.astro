@@ -3,6 +3,7 @@ import PageIntro from '@components/common/PageIntro.astro';
 import HomeSider from '@components/layout/HomeSider.astro';
 import Cover from '@components/ui/cover/Cover.astro';
 import { Layout, TwoColumnLayout } from '@layouts/index';
+import { calculateItemUsageStats, formatCurrencyAmount, summarizeUsesCost } from '@lib/config/profile-pages';
 import { siteConfig, usesConfig } from '@lib/config/site';
 import { Icon } from 'astro-icon/components';
 import { defaultLocale, t } from '@/i18n';
@@ -14,10 +15,20 @@ interface Props {
 const { locale = defaultLocale } = Astro.props;
 const { updated, intro, groups } = usesConfig;
 const totalItems = groups.reduce((sum, g) => sum + g.items.length, 0);
+const costSummary = summarizeUsesCost(groups);
 
 const stats = [
   { value: groups.length, label: t(locale, 'uses.groupsUnit') },
   { value: totalItems, label: t(locale, 'uses.itemsUnit') },
+  ...(costSummary.trackedCount > 0
+    ? [
+        {
+          value: formatCurrencyAmount(costSummary.totalSpent, costSummary.currency),
+          label: t(locale, 'uses.totalSpent'),
+          labelFirst: true,
+        },
+      ]
+    : []),
   ...(updated ? [{ value: updated, label: t(locale, 'now.updatedLabel'), labelFirst: true }] : []),
 ];
 ---
@@ -30,8 +41,32 @@ const stats = [
   <TwoColumnLayout showPostFooter={false}>
     <Cover compact slot="cover" title={t(locale, 'uses.title')} />
     <HomeSider slot="sider" />
-    <div class="index-surface shadow-box">
-      <PageIntro stats={stats} />
+    <div
+      class="index-surface shadow-box"
+      data-uses-root
+      data-days-template={t(locale, 'uses.daysUsed')}
+      data-daily-template={t(locale, 'uses.dailyCost')}
+    >
+      <PageIntro stats={stats}>
+        {costSummary.trackedCount > 0 && costSummary.totalDailyCost > 0 && (
+          <div class="uses-cost-summary" slot="tools">
+            <span class="uses-cost-summary-label">
+              <Icon name="ri:funds-line" class="size-3.5" aria-hidden="true" />
+              {t(locale, 'uses.totalDaily')}
+            </span>
+            <strong
+              class="uses-cost-summary-value"
+              data-uses-total-daily
+              data-currency={costSummary.currency}
+              data-per-day-template={t(locale, 'uses.perDay')}
+            >
+              {t(locale, 'uses.perDay', {
+                amount: formatCurrencyAmount(costSummary.totalDailyCost, costSummary.currency, 2),
+              })}
+            </strong>
+          </div>
+        )}
+      </PageIntro>
       {intro && <p class="profile-page-intro">{intro}</p>}
 
       {groups.length > 0 ? (
@@ -45,25 +80,65 @@ const stats = [
                 <h2 class="profile-section-title">{group.title}</h2>
               </header>
               <dl class="uses-item-list">
-                {group.items.map((item) => (
-                  <div class="uses-item-row">
-                    <dt class="uses-item-name">
-                      {item.link ? (
-                        <a
-                          href={item.link}
-                          target={item.link.startsWith('http') ? '_blank' : undefined}
-                          rel={item.link.startsWith('http') ? 'noopener noreferrer' : undefined}
-                        >
-                          {item.name}
-                          <Icon name="ri:arrow-right-up-line" class="inline size-3.5 opacity-60" aria-hidden="true" />
-                        </a>
-                      ) : (
-                        item.name
-                      )}
-                    </dt>
-                    {item.detail && <dd class="uses-item-detail">{item.detail}</dd>}
-                  </div>
-                ))}
+                {group.items.map((item) => {
+                  const currency = item.currency ?? '¥';
+                  const usage = calculateItemUsageStats(item);
+                  const hasCostMeta = item.price !== undefined || usage !== null;
+                  return (
+                    <div class="uses-item-row">
+                      <dt class="uses-item-name">
+                        {item.link ? (
+                          <a
+                            href={item.link}
+                            target={item.link.startsWith('http') ? '_blank' : undefined}
+                            rel={item.link.startsWith('http') ? 'noopener noreferrer' : undefined}
+                          >
+                            {item.name}
+                            <Icon name="ri:arrow-right-up-line" class="inline size-3.5 opacity-60" aria-hidden="true" />
+                          </a>
+                        ) : (
+                          item.name
+                        )}
+                      </dt>
+                      <dd class="uses-item-body">
+                        {item.detail && <p class="uses-item-detail">{item.detail}</p>}
+                        {hasCostMeta && (
+                          <div
+                            class="uses-cost-metrics"
+                            data-uses-cost-item
+                            data-price={item.price !== undefined ? String(item.price) : ''}
+                            data-currency={currency}
+                            data-purchased-at={item.purchasedAt ?? ''}
+                            data-retired-at={item.retiredAt ?? ''}
+                          >
+                            {item.price !== undefined && (
+                              <span class="uses-cost-pill">
+                                <Icon name="ri:price-tag-3-line" class="size-3" aria-hidden="true" />
+                                <span>{formatCurrencyAmount(item.price, currency)}</span>
+                              </span>
+                            )}
+                            {usage && (
+                              <span class="uses-cost-pill" title={item.purchasedAt ? t(locale, 'uses.purchasedOn', { date: item.purchasedAt }) : undefined}>
+                                <Icon name="ri:calendar-check-line" class="size-3" aria-hidden="true" />
+                                <span data-uses-days>{t(locale, 'uses.daysUsed', { days: String(usage.daysUsed) })}</span>
+                              </span>
+                            )}
+                            {usage?.dailyCost !== null && usage?.dailyCost !== undefined && (
+                              <span class="uses-cost-pill uses-cost-pill-daily">
+                                <Icon name="ri:line-chart-line" class="size-3" aria-hidden="true" />
+                                <span data-uses-daily>
+                                  {t(locale, 'uses.dailyCost', {
+                                    amount: formatCurrencyAmount(usage.dailyCost, currency, 2),
+                                  })}
+                                </span>
+                              </span>
+                            )}
+                          </div>
+                        )}
+                      </dd>
+                    </div>
+                  );
+                })}
               </dl>
             </section>
           ))}
@@ -79,3 +154,48 @@ const stats = [
     </div>
   </TwoColumnLayout>
 </Layout>
+
+<script>
+  import { calculateItemUsageStats, formatCurrencyAmount } from '@lib/config/profile-pages';
+
+  function refreshUsesLiveCosts() {
+    const root = document.querySelector<HTMLElement>('[data-uses-root]');
+    if (!root) return;
+
+    const daysTpl = root.dataset.daysTemplate ?? '{days}';
+    const dailyTpl = root.dataset.dailyTemplate ?? '{amount}';
+    const now = new Date();
+    let totalDaily = 0;
+
+    for (const el of root.querySelectorAll<HTMLElement>('[data-uses-cost-item]')) {
+      const purchasedAt = el.dataset.purchasedAt || undefined;
+      if (!purchasedAt) continue;
+      const retiredAt = el.dataset.retiredAt || undefined;
+      const rawPrice = el.dataset.price;
+      const price = rawPrice !== undefined && rawPrice !== '' ? Number(rawPrice) : undefined;
+      const currency = el.dataset.currency || '¥';
+
+      const stats = calculateItemUsageStats({ price, purchasedAt, retiredAt }, now);
+      if (!stats) continue;
+
+      const daysEl = el.querySelector<HTMLElement>('[data-uses-days]');
+      if (daysEl) daysEl.textContent = daysTpl.replace('{days}', String(stats.daysUsed));
+
+      const dailyEl = el.querySelector<HTMLElement>('[data-uses-daily]');
+      if (dailyEl && stats.dailyCost !== null) {
+        totalDaily += stats.dailyCost;
+        dailyEl.textContent = dailyTpl.replace('{amount}', formatCurrencyAmount(stats.dailyCost, currency, 2));
+      }
+    }
+
+    const totalEl = root.querySelector<HTMLElement>('[data-uses-total-daily]');
+    if (totalEl && totalDaily > 0) {
+      const currency = totalEl.dataset.currency || '¥';
+      const perDayTpl = totalEl.dataset.perDayTemplate ?? '{amount}';
+      totalEl.textContent = perDayTpl.replace('{amount}', formatCurrencyAmount(totalDaily, currency, 2));
+    }
+  }
+
+  if (document.readyState !== 'loading') refreshUsesLiveCosts();
+  document.addEventListener('astro:page-load', refreshUsesLiveCosts);
+</script>
