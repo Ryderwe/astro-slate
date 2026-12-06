@@ -606,8 +606,20 @@ navigation:
     icon: ri:links-line
   - name: 关于
     nameKey: nav.about
-    path: /about
     icon: ri:user-3-line
+    children:
+      - name: 关于我
+        nameKey: nav.about
+        path: /about
+        icon: ri:user-3-line
+      - name: 近况 (Now)
+        nameKey: nav.now
+        path: /now
+        icon: ri:compass-3-line
+      - name: 装备与工具 (Uses)
+        nameKey: nav.uses
+        path: /uses
+        icon: ri:macbook-line
   - name: 歌单
     nameKey: nav.music
     path: /music
@@ -965,6 +977,63 @@ reading:
       tags:
         - 编译原理
         - 语言设计
+
+# =============================================================================
+# Now Page (/now) — What I'm focused on right now (inspired by nownownow.com)
+# =============================================================================
+now:
+  updated: '2026-12-06'
+  intro: 这是一份持续更新的近况页，记录这段时间正在专注的工作、学习与生活节奏。
+  sections:
+    - title: 正在构建
+      icon: ri:hammer-line
+      items:
+        - 持续打磨这套极简技术博客与随手记发布工作流
+        - 探索基于边缘运行时的轻量级内容处理与构建自动化
+        - 整理日常工程复盘与可复用 TypeScript 模块库
+    - title: 近期学习
+      icon: ri:book-read-line
+      items:
+        - 重读《Designing Data-Intensive Applications》，梳理分布式一致性笔记
+        - 深入实践 Web 性能优化与 Core Web Vitals 细节打磨
+    - title: 生活与节奏
+      icon: ri:pulse-line
+      items:
+        - 保持每周三次户外跑步或力量训练
+        - 减少无效信息流消耗，把更多时间留给深度阅读和长文写作
+
+# =============================================================================
+# Uses Page (/uses) — Hardware, software & daily workflow (inspired by uses.tech)
+# =============================================================================
+uses:
+  updated: '2026-12-06'
+  intro: 日常开发、写作与设计所依赖的硬件设备、编辑器与效率工具清单。
+  groups:
+    - title: 硬件设备
+      icon: ri:macbook-line
+      items:
+        - name: MacBook Pro (Apple Silicon)
+          detail: 主力开发机，静音且续航稳定
+        - name: 4K IPS 外接显示器
+          detail: 高 DPI 文本清晰，长时间阅读与写代码更护眼
+        - name: 客制化机械键盘
+          detail: 线性静音轴，兼顾手感与低噪音
+    - title: 编辑器与终端
+      icon: ri:terminal-box-line
+      items:
+        - name: VS Code / Cursor / Zed
+          detail: 主力编码环境，统一使用 Biome 格式化与静态检查
+        - name: Ghostty + Zsh
+          detail: 原生 GPU 加速终端，搭配轻量提示符与快捷别名
+        - name: pnpm + Node.js 22
+          detail: 极速依赖管理与原生 node:test 测试运行器
+    - title: 写作与知识管理
+      icon: ri:quill-pen-line
+      items:
+        - name: Markdown + Git
+          detail: 所有文章与随手记均以纯文本 Markdown 版本化管理
+        - name: 内置 Writing Room & 本地 CMS
+          detail: 支持实时预览、图片自动转 WebP 与一键提交发布
 
 # =============================================================================
 # Development Tools (Dev Only)

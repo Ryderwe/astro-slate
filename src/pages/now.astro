@@ -1,0 +1,65 @@
+---
+import PageIntro from '@components/common/PageIntro.astro';
+import HomeSider from '@components/layout/HomeSider.astro';
+import Cover from '@components/ui/cover/Cover.astro';
+import { Layout, TwoColumnLayout } from '@layouts/index';
+import { nowConfig, siteConfig } from '@lib/config/site';
+import { Icon } from 'astro-icon/components';
+import { defaultLocale, t } from '@/i18n';
+
+interface Props {
+  locale?: string;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const { updated, intro, sections } = nowConfig;
+const totalItems = sections.reduce((sum, s) => sum + s.items.length, 0);
+
+const stats = [
+  { value: sections.length, label: t(locale, 'now.sectionsUnit') },
+  { value: totalItems, label: t(locale, 'now.itemsUnit') },
+  ...(updated ? [{ value: updated, label: t(locale, 'now.updatedLabel'), labelFirst: true }] : []),
+];
+---
+
+<Layout
+  locale={locale}
+  title={`${t(locale, 'now.title')} | ${siteConfig.title}`}
+  description={intro ?? t(locale, 'now.description')}
+>
+  <TwoColumnLayout showPostFooter={false}>
+    <Cover compact slot="cover" title={t(locale, 'now.title')} />
+    <HomeSider slot="sider" />
+    <div class="index-surface shadow-box">
+      <PageIntro stats={stats} />
+      {intro && <p class="profile-page-intro">{intro}</p>}
+
+      {sections.length > 0 ? (
+        <div class="profile-sections">
+          {sections.map((section) => (
+            <section class="profile-section-card motion-reveal">
+              <header class="profile-section-header">
+                <span class="profile-section-icon" aria-hidden="true">
+                  <Icon name={section.icon ?? 'ri:compass-3-line'} class="size-4" />
+                </span>
+                <h2 class="profile-section-title">{section.title}</h2>
+              </header>
+              <ul class="now-bullet-list">
+                {section.items.map((item) => (
+                  <li class="now-bullet-item">{item}</li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      ) : (
+        <p class="profile-page-empty">{t(locale, 'now.empty')}</p>
+      )}
+
+      <footer class="profile-page-footnote">
+        <span>{t(locale, 'now.footnote')}</span>
+        <a href="https://nownownow.com/about" target="_blank" rel="noopener noreferrer">nownownow.com</a>
+      </footer>
+    </div>
+  </TwoColumnLayout>
+</Layout>

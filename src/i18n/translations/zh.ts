@@ -38,6 +38,8 @@ export const uiStrings = {
   'nav.notes': '随手记',
   'nav.projects': '项目',
   'nav.reading': '书影',
+  'nav.now': '近况',
+  'nav.uses': '装备与工具',
   'nav.bangumi': '追番',
 
   // ── Common ──────────────────────────────────────────────────
@@ -500,6 +502,21 @@ export const uiStrings = {
   'reading.status.done': '已读/已看',
   'reading.status.wish': '想读/想看',
   'reading.empty': '暂无匹配的书影记录',
+
+  // Now & Uses (/now, /uses)
+  'now.title': '近况',
+  'now.description': '这段时间正在专注的工作、学习与生活节奏',
+  'now.sectionsUnit': '个主题',
+  'now.itemsUnit': '项进展',
+  'now.updatedLabel': '更新于',
+  'now.empty': '暂未配置近况内容',
+  'now.footnote': '灵感来自独立博客的 /now 页面倡议：',
+  'uses.title': '装备与工具',
+  'uses.description': '日常开发、写作与工作流使用的硬件和软件清单',
+  'uses.groupsUnit': '个分类',
+  'uses.itemsUnit': '项装备',
+  'uses.empty': '暂未配置装备清单',
+  'uses.footnote': '灵感来自开发者社区的 /uses 清单：',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': '碎碎念',

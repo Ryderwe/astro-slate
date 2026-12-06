@@ -41,6 +41,8 @@ export const uiStrings = {
   'nav.notes': '짧은 기록',
   'nav.projects': '프로젝트',
   'nav.reading': '독서·영화',
+  'nav.now': '지금 (Now)',
+  'nav.uses': '장비·도구 (Uses)',
   'nav.bangumi': '감상 기록',
 
   // ── Common ──────────────────────────────────────────────────
@@ -502,6 +504,21 @@ export const uiStrings = {
   'reading.status.done': '완료',
   'reading.status.wish': '위시리스트',
   'reading.empty': '일치하는 기록이 없습니다',
+
+  // Now & Uses (/now, /uses)
+  'now.title': '지금 (Now)',
+  'now.description': '요즘 집중하고 있는 작업과 학습, 일상의 기록',
+  'now.sectionsUnit': '개 주제',
+  'now.itemsUnit': '개 항목',
+  'now.updatedLabel': '업데이트',
+  'now.empty': '아직 근황이 작성되지 않았습니다',
+  'now.footnote': '인디 웹의 /now 페이지에서 영감을 받았습니다:',
+  'uses.title': '장비·도구 (Uses)',
+  'uses.description': '일상적인 개발과 글쓰기에 사용하는 하드웨어와 소프트웨어',
+  'uses.groupsUnit': '개 분류',
+  'uses.itemsUnit': '개 도구',
+  'uses.empty': '등록된 도구 목록이 없습니다',
+  'uses.footnote': '개발자 커뮤니티의 /uses 페이지에서 영감을 받았습니다:',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': '모먼트',

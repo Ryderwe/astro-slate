@@ -43,6 +43,8 @@ export const uiStrings: UIStrings = {
   'nav.notes': 'メモ',
   'nav.projects': 'プロジェクト',
   'nav.reading': '読書・映画',
+  'nav.now': 'いま (Now)',
+  'nav.uses': 'ツール (Uses)',
   'nav.bangumi': 'オタ活の記録',
 
   // ── 一般 ──────────────────────────────────────────────────
@@ -504,6 +506,21 @@ export const uiStrings: UIStrings = {
   'reading.status.done': '完了',
   'reading.status.wish': '気になる',
   'reading.empty': '一致する記録がありません',
+
+  // Now & Uses (/now, /uses)
+  'now.title': 'いま (Now)',
+  'now.description': '最近取り組んでいることや学びの記録',
+  'now.sectionsUnit': 'テーマ',
+  'now.itemsUnit': '項目',
+  'now.updatedLabel': '更新',
+  'now.empty': '近況はまだ設定されていません',
+  'now.footnote': 'インディーウェブの /now ページに着想を得ています:',
+  'uses.title': 'ツール (Uses)',
+  'uses.description': '日々の開発や執筆で使っている機材・ソフトウェア一覧',
+  'uses.groupsUnit': 'カテゴリ',
+  'uses.itemsUnit': '項目',
+  'uses.empty': 'ツール一覧はまだ設定されていません',
+  'uses.footnote': '開発者コミュニティの /uses ページに着想を得ています:',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': 'つぶやき',

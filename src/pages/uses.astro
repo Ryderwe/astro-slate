@@ -1,0 +1,81 @@
+---
+import PageIntro from '@components/common/PageIntro.astro';
+import HomeSider from '@components/layout/HomeSider.astro';
+import Cover from '@components/ui/cover/Cover.astro';
+import { Layout, TwoColumnLayout } from '@layouts/index';
+import { siteConfig, usesConfig } from '@lib/config/site';
+import { Icon } from 'astro-icon/components';
+import { defaultLocale, t } from '@/i18n';
+
+interface Props {
+  locale?: string;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const { updated, intro, groups } = usesConfig;
+const totalItems = groups.reduce((sum, g) => sum + g.items.length, 0);
+
+const stats = [
+  { value: groups.length, label: t(locale, 'uses.groupsUnit') },
+  { value: totalItems, label: t(locale, 'uses.itemsUnit') },
+  ...(updated ? [{ value: updated, label: t(locale, 'now.updatedLabel'), labelFirst: true }] : []),
+];
+---
+
+<Layout
+  locale={locale}
+  title={`${t(locale, 'uses.title')} | ${siteConfig.title}`}
+  description={intro ?? t(locale, 'uses.description')}
+>
+  <TwoColumnLayout showPostFooter={false}>
+    <Cover compact slot="cover" title={t(locale, 'uses.title')} />
+    <HomeSider slot="sider" />
+    <div class="index-surface shadow-box">
+      <PageIntro stats={stats} />
+      {intro && <p class="profile-page-intro">{intro}</p>}
+
+      {groups.length > 0 ? (
+        <div class="profile-sections">
+          {groups.map((group) => (
+            <section class="profile-section-card motion-reveal">
+              <header class="profile-section-header">
+                <span class="profile-section-icon" aria-hidden="true">
+                  <Icon name={group.icon ?? 'ri:macbook-line'} class="size-4" />
+                </span>
+                <h2 class="profile-section-title">{group.title}</h2>
+              </header>
+              <dl class="uses-item-list">
+                {group.items.map((item) => (
+                  <div class="uses-item-row">
+                    <dt class="uses-item-name">
+                      {item.link ? (
+                        <a
+                          href={item.link}
+                          target={item.link.startsWith('http') ? '_blank' : undefined}
+                          rel={item.link.startsWith('http') ? 'noopener noreferrer' : undefined}
+                        >
+                          {item.name}
+                          <Icon name="ri:arrow-right-up-line" class="inline size-3.5 opacity-60" aria-hidden="true" />
+                        </a>
+                      ) : (
+                        item.name
+                      )}
+                    </dt>
+                    {item.detail && <dd class="uses-item-detail">{item.detail}</dd>}
+                  </div>
+                ))}
+              </dl>
+            </section>
+          ))}
+        </div>
+      ) : (
+        <p class="profile-page-empty">{t(locale, 'uses.empty')}</p>
+      )}
+
+      <footer class="profile-page-footnote">
+        <span>{t(locale, 'uses.footnote')}</span>
+        <a href="https://uses.tech" target="_blank" rel="noopener noreferrer">uses.tech</a>
+      </footer>
+    </div>
+  </TwoColumnLayout>
+</Layout>

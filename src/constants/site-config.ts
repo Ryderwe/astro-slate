@@ -16,9 +16,11 @@ import {
   featuredSeriesList,
   i18nConfig,
   motionConfig,
+  nowConfig,
   projectsConfig,
   readingConfig,
   siteConfig,
+  usesConfig,
 } from '@lib/config/site';
 import type {
   AnalyticsConfig,
@@ -35,7 +37,17 @@ import type { UmamiStatsConfig } from '@/types/umami-stats';
 import yamlConfig from '../../config/site.yaml';
 import { DEFAULT_ROUTERS, RESERVED_ROUTES } from './router';
 
-export { contentConfig, editorConfig, i18nConfig, motionConfig, projectsConfig, readingConfig, siteConfig };
+export {
+  contentConfig,
+  editorConfig,
+  i18nConfig,
+  motionConfig,
+  nowConfig,
+  projectsConfig,
+  readingConfig,
+  siteConfig,
+  usesConfig,
+};
 
 export const socialConfig: SocialConfig = yamlConfig.social ?? {};
 

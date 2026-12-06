@@ -39,6 +39,8 @@ export const uiStrings: UIStrings = {
   'nav.notes': 'Notes',
   'nav.projects': 'Projects',
   'nav.reading': 'Reading',
+  'nav.now': 'Now',
+  'nav.uses': 'Uses',
   'nav.bangumi': 'Bangumi',
 
   // ── Common ──────────────────────────────────────────────────
@@ -502,6 +504,21 @@ export const uiStrings: UIStrings = {
   'reading.status.done': 'Completed',
   'reading.status.wish': 'Wishlist',
   'reading.empty': 'No matching entries found',
+
+  // Now & Uses (/now, /uses)
+  'now.title': 'Now',
+  'now.description': 'What I am currently building, learning, and focusing on',
+  'now.sectionsUnit': 'themes',
+  'now.itemsUnit': 'items',
+  'now.updatedLabel': 'Updated',
+  'now.empty': 'No current updates configured yet',
+  'now.footnote': 'Inspired by the indie web /now page movement:',
+  'uses.title': 'Uses',
+  'uses.description': 'Hardware, editor, terminal, and tools I rely on daily',
+  'uses.groupsUnit': 'groups',
+  'uses.itemsUnit': 'tools',
+  'uses.empty': 'No tools configured yet',
+  'uses.footnote': 'Inspired by the developer /uses movement:',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': 'Moments',

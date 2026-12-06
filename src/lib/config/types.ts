@@ -753,6 +753,52 @@ export interface ResolvedReadingConfig {
 }
 
 // =============================================================================
+// Indie Profile Pages (/now & /uses)
+// =============================================================================
+
+export interface NowSection {
+  title: string;
+  icon?: string;
+  items: string[];
+}
+
+export interface NowConfig {
+  updated?: string;
+  intro?: string;
+  sections?: NowSection[];
+}
+
+export interface ResolvedNowConfig {
+  updated?: string;
+  intro?: string;
+  sections: NowSection[];
+}
+
+export interface UsesItem {
+  name: string;
+  detail?: string;
+  link?: string;
+}
+
+export interface UsesGroup {
+  title: string;
+  icon?: string;
+  items: UsesItem[];
+}
+
+export interface UsesConfig {
+  updated?: string;
+  intro?: string;
+  groups?: UsesGroup[];
+}
+
+export interface ResolvedUsesConfig {
+  updated?: string;
+  intro?: string;
+  groups: UsesGroup[];
+}
+
+// =============================================================================
 // Root Configuration Type
 // =============================================================================
 
@@ -790,6 +836,10 @@ export interface SiteYamlConfig {
   projects?: ProjectsConfig;
   /** Books, films & documentaries reading list (/reading) */
   reading?: ReadingConfig;
+  /** Current focus & status page (/now) */
+  now?: NowConfig;
+  /** Hardware, software & workflow page (/uses) */
+  uses?: UsesConfig;
   christmas?: ChristmasConfig;
   /** Development tools configuration (dev only) */
   dev?: DevConfig;

@@ -16,6 +16,7 @@ import { enabledFeaturedSeriesSlugs, normalizeFeaturedSeries } from './featured-
 import { normalizeFriendGroups } from './friends';
 import { normalizeMotionConfig } from './motion';
 import { normalizePostActionsConfig } from './post-actions';
+import { normalizeNowConfig, normalizeUsesConfig } from './profile-pages';
 import { normalizeProjectsConfig } from './projects';
 import { normalizeReadingConfig } from './reading';
 import { RESERVED_ROUTES } from './reserved-routes';
@@ -60,6 +61,10 @@ export const postActionsConfig = normalizePostActionsConfig(yamlConfig.postActio
 export const projectsConfig = normalizeProjectsConfig(yamlConfig.projects);
 
 export const readingConfig = normalizeReadingConfig(yamlConfig.reading);
+
+export const nowConfig = normalizeNowConfig(yamlConfig.now);
+
+export const usesConfig = normalizeUsesConfig(yamlConfig.uses);
 
 /**
  * Site timezone in IANA format.
