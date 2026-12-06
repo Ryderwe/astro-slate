@@ -17,12 +17,17 @@ import { createServer as createViteServer } from 'vite';
 
 import {
   createHandler,
+  createNoteHandler,
+  deleteNoteHandler,
   listHandler,
+  listNotesHandler,
   ogCacheHandler,
   ogDataHandler,
   readHandler,
   toggleDraftHandler,
+  toggleNotePinHandler,
   toggleStickyHandler,
+  uploadNoteImageHandler,
   writeHandler,
 } from './src/api';
 import { sourceReadHandler, sourceWriteHandler } from './src/api/source';
@@ -102,6 +107,11 @@ async function main() {
   app.post('/api/cms/toggle-sticky', toggleStickyHandler);
   app.get('/api/cms/og-data', ogDataHandler);
   app.get('/api/cms/og-cache', ogCacheHandler);
+  app.get('/api/cms/notes', listNotesHandler);
+  app.post('/api/cms/notes', createNoteHandler);
+  app.post('/api/cms/notes/upload', uploadNoteImageHandler);
+  app.post('/api/cms/notes/toggle-pin', toggleNotePinHandler);
+  app.post('/api/cms/notes/delete', deleteNoteHandler);
 
   // Config endpoint - returns project configuration for client use
   app.get('/api/cms/config', (c) => {

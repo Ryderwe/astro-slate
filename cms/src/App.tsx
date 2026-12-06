@@ -8,6 +8,7 @@ import { Icon } from '@iconify/react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { Toaster } from 'sonner';
 import { CategoryStats, CreatePostDialog, DashboardStats, ErrorFallback, PostTable, RecentUpdates } from '@/components';
+import { NotesManager } from '@/components/NotesManager';
 import { SourcePostEditor } from '@/components/SourcePostEditor';
 import { Button } from '@/components/ui/button';
 import { type StatusFilter, useDashboardState } from '@/hooks';
@@ -82,7 +83,7 @@ function AppContent() {
         <div className="border-border border-b bg-card">
           <div className="mx-auto max-w-7xl px-6">
             <div className="flex gap-4">
-              {(['overview', 'posts'] as const).map((tab) => (
+              {(['overview', 'posts', 'notes'] as const).map((tab) => (
                 <button
                   key={tab}
                   type="button"
@@ -214,6 +215,7 @@ function AppContent() {
                     />
                   </div>
                 )}
+                {activeTab === 'notes' && <NotesManager />}
               </>
             ) : null}
           </div>
