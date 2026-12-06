@@ -507,6 +507,15 @@ export const uiStrings: UIStrings = {
   'reading.status.done': '完了',
   'reading.status.wish': '気になる',
   'reading.empty': '一致する記録がありません',
+  'reading.filterBySource': 'ソースで絞り込む',
+  'reading.source.weread': 'WeRead',
+  'reading.source.manual': '手動記録',
+  'reading.switchView': '表示切替',
+  'reading.view.shelf': '本棚',
+  'reading.view.list': 'リスト',
+  'reading.totalDuration': '累計読書',
+  'reading.wereadSynced': 'WeRead 同期済み · {date} · {count} 冊',
+  'reading.highlightsCount': 'ハイライト {count} 件',
 
   // Now & Uses (/now, /uses)
   'now.title': 'いま (Now)',

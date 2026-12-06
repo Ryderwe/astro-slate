@@ -505,6 +505,15 @@ export const uiStrings: UIStrings = {
   'reading.status.done': 'Completed',
   'reading.status.wish': 'Wishlist',
   'reading.empty': 'No matching entries found',
+  'reading.filterBySource': 'Filter by source',
+  'reading.source.weread': 'WeRead',
+  'reading.source.manual': 'Manual',
+  'reading.switchView': 'Switch view',
+  'reading.view.shelf': 'Bookshelf',
+  'reading.view.list': 'List',
+  'reading.totalDuration': 'Reading Time',
+  'reading.wereadSynced': 'Synced from WeRead · {date} · {count} books',
+  'reading.highlightsCount': '{count} highlights',
 
   // Now & Uses (/now, /uses)
   'now.title': 'Now',

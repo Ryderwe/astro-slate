@@ -723,25 +723,51 @@ export interface ResolvedProjectsConfig {
 
 export type ReadingMediaType = 'book' | 'movie' | 'doc';
 export type ReadingStatus = 'reading' | 'done' | 'wish';
+export type ReadingSource = 'manual' | 'weread';
+
+export interface ReadingHighlight {
+  text: string;
+  note?: string;
+  chapter?: string;
+}
 
 export interface ReadingItem {
   title: string;
   creator?: string;
   type: ReadingMediaType;
   status: ReadingStatus;
+  source: ReadingSource;
   rating?: number;
   date?: string;
   note?: string;
   link?: string;
+  cover?: string;
+  progress?: number;
+  readingTimeSeconds?: number;
+  bookId?: string;
+  highlights?: ReadingHighlight[];
   tags: string[];
+}
+
+export interface WeReadSnapshot {
+  syncedAt: string | null;
+  totalReadingTimeSeconds: number;
+  books: ReadingItem[];
+}
+
+export interface WeReadMeta {
+  syncedAt: string | null;
+  bookCount: number;
+  totalReadingTimeSeconds: number;
 }
 
 export interface ReadingConfig {
   intro?: string;
   items?: Array<
-    Omit<ReadingItem, 'type' | 'status' | 'tags'> & {
+    Omit<ReadingItem, 'type' | 'status' | 'source' | 'tags'> & {
       type?: ReadingMediaType;
       status?: ReadingStatus;
+      source?: ReadingSource;
       tags?: string[];
     }
   >;
@@ -750,6 +776,7 @@ export interface ReadingConfig {
 export interface ResolvedReadingConfig {
   intro?: string;
   items: ReadingItem[];
+  weread: WeReadMeta;
 }
 
 // =============================================================================

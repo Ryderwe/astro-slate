@@ -503,6 +503,15 @@ export const uiStrings = {
   'reading.status.done': '已读/已看',
   'reading.status.wish': '想读/想看',
   'reading.empty': '暂无匹配的书影记录',
+  'reading.filterBySource': '按来源筛选',
+  'reading.source.weread': '微信读书',
+  'reading.source.manual': '手动记录',
+  'reading.switchView': '切换视图',
+  'reading.view.shelf': '书架',
+  'reading.view.list': '清单',
+  'reading.totalDuration': '累计阅读',
+  'reading.wereadSynced': '微信读书已同步 · {date} · {count} 本',
+  'reading.highlightsCount': '{count} 条划线笔记',
 
   // Now & Uses (/now, /uses)
   'now.title': '近况',

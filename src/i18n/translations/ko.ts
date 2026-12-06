@@ -505,6 +505,15 @@ export const uiStrings = {
   'reading.status.done': '완료',
   'reading.status.wish': '위시리스트',
   'reading.empty': '일치하는 기록이 없습니다',
+  'reading.filterBySource': '출처별 필터',
+  'reading.source.weread': 'WeRead',
+  'reading.source.manual': '직접 기록',
+  'reading.switchView': '보기 전환',
+  'reading.view.shelf': '책장',
+  'reading.view.list': '목록',
+  'reading.totalDuration': '누적 독서',
+  'reading.wereadSynced': 'WeRead 동기화됨 · {date} · {count}권',
+  'reading.highlightsCount': '하이라이트 {count}개',
 
   // Now & Uses (/now, /uses)
   'now.title': '지금 (Now)',

@@ -1,0 +1,58 @@
+name: Sync WeRead Bookshelf
+
+on:
+  schedule:
+    # Run daily at 04:00 Asia/Shanghai (20:00 UTC)
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-weread
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync WeRead Shelf & Covers
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Sync WeRead bookshelf
+        env:
+          WEREAD_COOKIE: ${{ secrets.WEREAD_COOKIE }}
+        run: |
+          if [ -z "$WEREAD_COOKIE" ]; then
+            echo "WEREAD_COOKIE secret is not configured; skipping WeRead sync."
+            exit 0
+          fi
+          pnpm sync:weread --allow-expired
+
+      - name: Commit updated bookshelf snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/weread-shelf.json public/img/books 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No bookshelf changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(reading): sync WeRead bookshelf snapshot"
+          git push origin main

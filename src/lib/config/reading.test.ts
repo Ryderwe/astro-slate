@@ -3,8 +3,14 @@ import test from 'node:test';
 import { normalizeReadingConfig, summarizeReadingItems } from './reading';
 
 test('normalizeReadingConfig returns empty list for absent config', () => {
-  assert.deepEqual(normalizeReadingConfig(undefined), { items: [] });
-  assert.deepEqual(normalizeReadingConfig({ items: null }), { items: [] });
+  assert.deepEqual(normalizeReadingConfig(undefined), {
+    items: [],
+    weread: { syncedAt: null, bookCount: 0, totalReadingTimeSeconds: 0 },
+  });
+  assert.deepEqual(normalizeReadingConfig({ items: null }), {
+    items: [],
+    weread: { syncedAt: null, bookCount: 0, totalReadingTimeSeconds: 0 },
+  });
 });
 
 test('normalizeReadingConfig normalizes types, ratings, urls, and sorts by status then date desc', () => {
@@ -28,10 +34,12 @@ test('normalizeReadingConfig normalizes types, ratings, urls, and sorts by statu
   assert.equal(result.items[1].rating, 5);
   assert.equal(result.items[1].link, 'https://example.com/film');
   assert.equal(result.items[2].rating, 5);
+  assert.equal(result.items[2].progress, 100);
   assert.equal(result.items[3].link, undefined);
 
   assert.deepEqual(summarizeReadingItems(result.items), {
     byType: { book: 2, movie: 1, doc: 1 },
     byStatus: { reading: 1, done: 2, wish: 1 },
+    bySource: { manual: 4, weread: 0 },
   });
 });

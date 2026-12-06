@@ -923,9 +923,14 @@ reading:
       creator: Martin Kleppmann
       type: book
       status: reading
+      progress: 68
+      readingTimeSeconds: 46800
       rating: 5
       date: '2026-11'
       note: 分布式存储、复制与流处理的基石读物，每重读一遍都有新的系统设计启发。
+      highlights:
+        - text: Reliable systems continue to work correctly even when things go wrong.
+          chapter: Chapter 1 · Reliable, Scalable, and Maintainable Applications
       tags:
         - 分布式系统
         - 架构
@@ -933,9 +938,14 @@ reading:
       creator: John Ousterhout
       type: book
       status: done
+      progress: 100
+      readingTimeSeconds: 25200
       rating: 5
       date: '2026-08'
       note: 深模块（Deep Modules）理念对控制代码复杂度极具指导意义。
+      highlights:
+        - text: The best modules are deep — they provide powerful functionality yet have simple interfaces.
+          chapter: Chapter 4 · Modules Should Be Deep
       tags:
         - 软件工程
         - 方法论

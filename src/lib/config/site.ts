@@ -8,6 +8,7 @@
  */
 
 import yamlConfig from '../../../config/site.yaml';
+import wereadShelf from '../../data/weread-shelf.json';
 import { DEFAULT_TIMEZONE, isValidTimezone } from '../timezone';
 import { normalizeColophonConfig } from './colophon';
 import { normalizeContentConfig } from './content';
@@ -20,7 +21,7 @@ import { normalizeNowConfig, normalizeUsesConfig } from './profile-pages';
 import { normalizeProjectsConfig } from './projects';
 import { normalizeReadingConfig } from './reading';
 import { RESERVED_ROUTES } from './reserved-routes';
-import type { I18nConfig, ResolvedContentConfig, ResolvedMotionConfig, ResolvedSiteConfig } from './types';
+import type { I18nConfig, ResolvedContentConfig, ResolvedMotionConfig, ResolvedSiteConfig, WeReadSnapshot } from './types';
 
 /** Category name → URL slug map, e.g. `{ '随笔': 'life' }`. */
 export const categoryMap: Record<string, string> = yamlConfig.categoryMap ?? {};
@@ -60,7 +61,7 @@ export const postActionsConfig = normalizePostActionsConfig(yamlConfig.postActio
 
 export const projectsConfig = normalizeProjectsConfig(yamlConfig.projects);
 
-export const readingConfig = normalizeReadingConfig(yamlConfig.reading);
+export const readingConfig = normalizeReadingConfig(yamlConfig.reading, wereadShelf as WeReadSnapshot);
 
 export const nowConfig = normalizeNowConfig(yamlConfig.now);
 
