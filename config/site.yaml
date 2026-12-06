@@ -861,8 +861,8 @@ christmas:
 projects:
   intro: 持续维护的开源项目、工程工具与实验性产品。
   items:
-    - name: TechLog Blog
-      description: 基于 Astro 7 与 Tailwind CSS 4 构建的现代极简技术博客主题，集成随手记信息流、本地 CMS 与多语言路由。
+    - name: Astro-Slate
+      description: 基于 Astro 7 与 Tailwind CSS 4 构建的现代极简非二次元技术博客主题，集成随手记信息流、微信读书写实书架、本地 CMS 与多语言路由。
       category: Web
       status: active
       featured: true
@@ -873,7 +873,7 @@ projects:
         - React
         - TypeScript
         - Tailwind CSS
-      repo: https://github.com/Ryderwe/techlog-blog
+      repo: https://github.com/Ryderwe/astro-slate
       demo: /
     - name: Notes CLI & Local CMS
       description: 面向静态博客的随手记发布工具链，支持命令行快速发布、Sharp 自动压缩 WebP 图集与可视化管理后台。
@@ -887,7 +887,7 @@ projects:
         - Hono
         - Sharp
         - Vite
-      repo: https://github.com/Ryderwe/techlog-blog
+      repo: https://github.com/Ryderwe/astro-slate
       demo: /notes
     - name: Markdown Writing Room
       description: 浏览器端零后端写作与实时预览空间，基于 CodeMirror 6 与双栏同步滚动，支持 Frontmatter 可视化编辑。
@@ -910,7 +910,7 @@ projects:
         - TypeScript
         - Pagefind
         - Shiki
-      repo: https://github.com/Ryderwe/techlog-blog
+      repo: https://github.com/Ryderwe/astro-slate
 
 # =============================================================================
 # Reading & Film Log (/reading)
