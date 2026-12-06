@@ -39,6 +39,7 @@ export const uiStrings = {
   'nav.music': '플레이리스트',
   'nav.weekly': '주간지',
   'nav.notes': '짧은 기록',
+  'nav.projects': '프로젝트',
   'nav.bangumi': '감상 기록',
 
   // ── Common ──────────────────────────────────────────────────
@@ -471,6 +472,21 @@ export const uiStrings = {
   'notes.loadMore': '더 보기',
   'notes.showingCount': '{total}개 중 {shown}개 표시',
   'notes.noMatch': '일치하는 기록이 없습니다',
+
+  // Projects (/projects)
+  'projects.title': '프로젝트',
+  'projects.description': '오픈소스 프로젝트와 개발 도구 모음',
+  'projects.countUnit': '개의 프로젝트',
+  'projects.categoriesUnit': '개의 분야',
+  'projects.filterByCategory': '분야별 필터링',
+  'projects.featured': '추천',
+  'projects.repo': '소스',
+  'projects.demo': '방문',
+  'projects.empty': '등록된 프로젝트가 없습니다',
+  'projects.status.active': '활발히 개발 중',
+  'projects.status.maintained': '유지보수 중',
+  'projects.status.wip': '작업 중',
+  'projects.status.archived': '보관됨',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': '모먼트',

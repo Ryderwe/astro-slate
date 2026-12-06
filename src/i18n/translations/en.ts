@@ -37,6 +37,7 @@ export const uiStrings: UIStrings = {
   'nav.music': 'Music',
   'nav.weekly': 'Weekly',
   'nav.notes': 'Notes',
+  'nav.projects': 'Projects',
   'nav.bangumi': 'Bangumi',
 
   // ── Common ──────────────────────────────────────────────────
@@ -471,6 +472,21 @@ export const uiStrings: UIStrings = {
   'notes.loadMore': 'Load more',
   'notes.showingCount': 'Showing {shown} of {total}',
   'notes.noMatch': 'No matching notes found',
+
+  // Projects (/projects)
+  'projects.title': 'Projects',
+  'projects.description': 'Open-source work, engineering tools, and side projects',
+  'projects.countUnit': 'projects',
+  'projects.categoriesUnit': 'categories',
+  'projects.filterByCategory': 'Filter projects by category',
+  'projects.featured': 'Featured',
+  'projects.repo': 'Source',
+  'projects.demo': 'Visit',
+  'projects.empty': 'No projects configured yet',
+  'projects.status.active': 'Active',
+  'projects.status.maintained': 'Maintained',
+  'projects.status.wip': 'In Progress',
+  'projects.status.archived': 'Archived',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': 'Moments',

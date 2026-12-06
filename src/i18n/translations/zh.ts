@@ -36,6 +36,7 @@ export const uiStrings = {
   'nav.music': '歌单',
   'nav.weekly': '周刊',
   'nav.notes': '随手记',
+  'nav.projects': '项目',
   'nav.bangumi': '追番',
 
   // ── Common ──────────────────────────────────────────────────
@@ -469,6 +470,21 @@ export const uiStrings = {
   'notes.loadMore': '加载更多',
   'notes.showingCount': '已显示 {shown} / {total} 条',
   'notes.noMatch': '没有找到匹配的随手记',
+
+  // Projects (/projects)
+  'projects.title': '项目',
+  'projects.description': '开源项目、工程工具与实验性产品集合',
+  'projects.countUnit': '个项目',
+  'projects.categoriesUnit': '个方向',
+  'projects.filterByCategory': '按方向筛选项目',
+  'projects.featured': '精选',
+  'projects.repo': '源码',
+  'projects.demo': '访问',
+  'projects.empty': '暂未配置项目列表',
+  'projects.status.active': '活跃开发',
+  'projects.status.maintained': '持续维护',
+  'projects.status.wip': '构建中',
+  'projects.status.archived': '已归档',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': '碎碎念',

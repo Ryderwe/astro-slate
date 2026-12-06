@@ -16,6 +16,7 @@ import { enabledFeaturedSeriesSlugs, normalizeFeaturedSeries } from './featured-
 import { normalizeFriendGroups } from './friends';
 import { normalizeMotionConfig } from './motion';
 import { normalizePostActionsConfig } from './post-actions';
+import { normalizeProjectsConfig } from './projects';
 import { RESERVED_ROUTES } from './reserved-routes';
 import type { I18nConfig, ResolvedContentConfig, ResolvedMotionConfig, ResolvedSiteConfig } from './types';
 
@@ -54,6 +55,8 @@ export const editorConfig = normalizeEditorConfig(yamlConfig.editor);
 export const colophonConfig = normalizeColophonConfig(yamlConfig.colophon);
 
 export const postActionsConfig = normalizePostActionsConfig(yamlConfig.postActions);
+
+export const projectsConfig = normalizeProjectsConfig(yamlConfig.projects);
 
 /**
  * Site timezone in IANA format.

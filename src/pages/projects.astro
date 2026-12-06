@@ -1,0 +1,166 @@
+---
+import PageIntro from '@components/common/PageIntro.astro';
+import HomeSider from '@components/layout/HomeSider.astro';
+import Cover from '@components/ui/cover/Cover.astro';
+import { Layout, TwoColumnLayout } from '@layouts/index';
+import { collectProjectCategories } from '@lib/config/projects';
+import { projectsConfig, siteConfig } from '@lib/config/site';
+import { Icon } from 'astro-icon/components';
+import { defaultLocale, t } from '@/i18n';
+
+interface Props {
+  locale?: string;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const { items, intro } = projectsConfig;
+const categories = collectProjectCategories(items);
+
+const stats = [
+  { value: items.length, label: t(locale, 'projects.countUnit') },
+  ...(categories.length > 0 ? [{ value: categories.length, label: t(locale, 'projects.categoriesUnit') }] : []),
+];
+---
+
+<Layout
+  locale={locale}
+  title={`${t(locale, 'projects.title')} | ${siteConfig.title}`}
+  description={intro ?? t(locale, 'projects.description')}
+>
+  <TwoColumnLayout showPostFooter={false}>
+    <Cover compact slot="cover" title={t(locale, 'projects.title')} />
+    <HomeSider slot="sider" />
+    <div class="index-surface shadow-box" data-projects-root>
+      <PageIntro stats={stats}>
+        {categories.length > 1 && (
+          <div
+            class="index-tabs index-tabs-quiet"
+            slot="tools"
+            role="group"
+            aria-label={t(locale, 'projects.filterByCategory')}
+          >
+            <button type="button" data-project-category="" aria-pressed="true">
+              {t(locale, 'tag.all')}<sup>{items.length}</sup>
+            </button>
+            {categories.map(({ category, count }) => (
+              <button type="button" data-project-category={category} aria-pressed="false">
+                {category}<sup>{count}</sup>
+              </button>
+            ))}
+          </div>
+        )}
+      </PageIntro>
+
+      {intro && <p class="projects-intro">{intro}</p>}
+
+      {items.length > 0 ? (
+        <div class="projects-grid">
+          {items.map((project) => (
+            <article
+              class="project-card motion-reveal"
+              data-project-card
+              data-project-category={project.category}
+              data-featured={project.featured ? 'true' : undefined}
+            >
+              <header class="project-card-header">
+                <div class="project-title-row">
+                  <span class="project-icon" aria-hidden="true">
+                    <Icon name={project.icon ?? 'ri:code-box-line'} class="size-4" />
+                  </span>
+                  <div class="project-title-meta">
+                    <h2 class="project-name">{project.name}</h2>
+                    <div class="project-badges">
+                      <span class="project-status" data-status={project.status}>
+                        <span class="project-status-dot" aria-hidden="true"></span>
+                        {t(locale, `projects.status.${project.status}`)}
+                      </span>
+                      {project.year && <span class="project-year">{project.year}</span>}
+                    </div>
+                  </div>
+                </div>
+                {project.featured && (
+                  <span class="project-featured-tag">{t(locale, 'projects.featured')}</span>
+                )}
+              </header>
+
+              <p class="project-desc">{project.description}</p>
+
+              {project.tech.length > 0 && (
+                <ul class="project-tech-list" aria-label="Tech stack">
+                  {project.tech.map((tech) => (
+                    <li class="project-tech-pill">{tech}</li>
+                  ))}
+                </ul>
+              )}
+
+              <footer class="project-footer">
+                <span class="project-category-label">{project.category}</span>
+                <div class="project-links">
+                  {project.repo && (
+                    <a
+                      href={project.repo}
+                      class="project-action-link"
+                      target={project.repo.startsWith('http') ? '_blank' : undefined}
+                      rel={project.repo.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    >
+                      <Icon name="ri:github-line" class="size-3.5" aria-hidden="true" />
+                      <span>{t(locale, 'projects.repo')}</span>
+                    </a>
+                  )}
+                  {project.demo && (
+                    <a
+                      href={project.demo}
+                      class="project-action-link project-action-primary"
+                      target={project.demo.startsWith('http') ? '_blank' : undefined}
+                      rel={project.demo.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    >
+                      <Icon name="ri:arrow-right-up-line" class="size-3.5" aria-hidden="true" />
+                      <span>{t(locale, 'projects.demo')}</span>
+                    </a>
+                  )}
+                </div>
+              </footer>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p class="projects-empty">{t(locale, 'projects.empty')}</p>
+      )}
+    </div>
+  </TwoColumnLayout>
+</Layout>
+
+<script>
+  function setupProjectsPage() {
+    const root = document.querySelector<HTMLElement>('[data-projects-root]');
+    if (!root || root.dataset.projectsReady === 'true') return;
+    root.dataset.projectsReady = 'true';
+
+    const applyCategory = (selected: string, syncUrl: boolean) => {
+      for (const card of root.querySelectorAll<HTMLElement>('[data-project-card]')) {
+        card.hidden = Boolean(selected && card.dataset.projectCategory !== selected);
+      }
+      for (const btn of root.querySelectorAll<HTMLButtonElement>('[data-project-category]')) {
+        btn.setAttribute('aria-pressed', String((btn.dataset.projectCategory ?? '') === selected));
+      }
+      if (syncUrl) {
+        const url = new URL(window.location.href);
+        if (selected) url.searchParams.set('category', selected);
+        else url.searchParams.delete('category');
+        window.history.replaceState(null, '', url.toString());
+      }
+    };
+
+    const initial = new URL(window.location.href).searchParams.get('category') ?? '';
+    if (initial) applyCategory(initial, false);
+
+    root.addEventListener('click', (event) => {
+      const btn = (event.target as Element | null)?.closest<HTMLButtonElement>('[data-project-category]');
+      if (!btn || !root.contains(btn)) return;
+      applyCategory(btn.dataset.projectCategory ?? '', true);
+    });
+  }
+
+  if (document.readyState !== 'loading') setupProjectsPage();
+  document.addEventListener('astro:page-load', setupProjectsPage);
+</script>

@@ -682,6 +682,42 @@ export interface WritingRoomConfig {
 }
 
 // =============================================================================
+// Projects Portfolio Configuration
+// =============================================================================
+
+export type ProjectStatus = 'active' | 'maintained' | 'wip' | 'archived';
+
+export interface ProjectItem {
+  name: string;
+  description: string;
+  category: string;
+  status: ProjectStatus;
+  tech: string[];
+  repo?: string;
+  demo?: string;
+  icon?: string;
+  featured: boolean;
+  year?: string;
+}
+
+export interface ProjectsConfig {
+  intro?: string;
+  items?: Array<
+    Omit<ProjectItem, 'category' | 'status' | 'tech' | 'featured'> & {
+      category?: string;
+      status?: ProjectStatus;
+      tech?: string[];
+      featured?: boolean;
+    }
+  >;
+}
+
+export interface ResolvedProjectsConfig {
+  intro?: string;
+  items: ProjectItem[];
+}
+
+// =============================================================================
 // Root Configuration Type
 // =============================================================================
 
@@ -715,6 +751,8 @@ export interface SiteYamlConfig {
   bgm?: BgmConfig;
   /** Bangumi media tracking page — comment out to disable */
   bangumi?: BangumiConfig;
+  /** Personal projects portfolio page (/projects) */
+  projects?: ProjectsConfig;
   christmas?: ChristmasConfig;
   /** Development tools configuration (dev only) */
   dev?: DevConfig;

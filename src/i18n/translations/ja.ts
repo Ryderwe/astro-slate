@@ -41,6 +41,7 @@ export const uiStrings: UIStrings = {
   'nav.music': '音楽',
   'nav.weekly': '週刊',
   'nav.notes': 'メモ',
+  'nav.projects': 'プロジェクト',
   'nav.bangumi': 'オタ活の記録',
 
   // ── 一般 ──────────────────────────────────────────────────
@@ -473,6 +474,21 @@ export const uiStrings: UIStrings = {
   'notes.loadMore': 'もっと見る',
   'notes.showingCount': '{total} 件中 {shown} 件を表示',
   'notes.noMatch': '一致するメモがありません',
+
+  // Projects (/projects)
+  'projects.title': 'プロジェクト',
+  'projects.description': 'オープンソース作品や開発ツールのポートフォリオ',
+  'projects.countUnit': '件のプロジェクト',
+  'projects.categoriesUnit': 'カテゴリ',
+  'projects.filterByCategory': 'カテゴリで絞り込む',
+  'projects.featured': '注目',
+  'projects.repo': 'ソース',
+  'projects.demo': '開く',
+  'projects.empty': 'プロジェクトはまだ登録されていません',
+  'projects.status.active': '開発中',
+  'projects.status.maintained': 'メンテ中',
+  'projects.status.wip': '試作中',
+  'projects.status.archived': 'アーカイブ',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': 'つぶやき',

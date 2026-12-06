@@ -14,6 +14,7 @@ export enum Routes {
   Post = '/post',
   Archives = '/archives',
   Notes = '/notes',
+  Projects = '/projects',
   Bangumi = '/bangumi',
 }
 
