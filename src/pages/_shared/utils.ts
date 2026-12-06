@@ -78,6 +78,8 @@ const MIRROR_EXEMPT = new Set([
   '404',
   // Locale-agnostic RSS stylesheet asset.
   'rss/feed.xsl',
+  // Locale-agnostic build-time generated Open Graph PNG cards.
+  'og/[...slug].png',
   // The first editor release is one shared Chinese workbench, including its preview frame.
   'editor/index',
   'editor/preview',

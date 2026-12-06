@@ -32,6 +32,7 @@ import { getAdjacentSeriesPosts } from '@lib/content/posts';
 import { toPostRef } from '@lib/content/transforms';
 import { formatForSeo } from '@lib/date';
 import { encodeSlug } from '@lib/route';
+import { getPostOgImagePath } from '@lib/seo/og-card';
 import { getOgImageUrl } from '@lib/seo/og-image';
 import { Icon } from 'astro-icon/components';
 import { Comment } from '@/components/comment';
@@ -74,9 +75,11 @@ const hasMath = defaultContentConfig.enableMath && postMath !== false;
 
 // 使用统一的工具函数获取文章描述（加密文章使用通用描述）
 const finalDescription = getPostDescription(post, locale);
+const postSlug = getPostSlug(post);
+const generatedOgPath = getPostOgImagePath(postSlug);
 
-// OGP image for BlogPosting schema (uses same fallback chain as Layout)
-const ogImage = getOgImageUrl(post?.data.cover, Astro.site);
+// OGP image for BlogPosting schema (explicit cover → build-time generated OG card → default)
+const ogImage = getOgImageUrl(post?.data.cover ?? generatedOgPath, Astro.site);
 
 const categoryKeywords = categories?.length ? categories.flat() : [];
 const postKw = postKeywords?.length ? postKeywords : [...tags, ...categoryKeywords];
@@ -144,7 +147,6 @@ const breadcrumbJsonLd = {
 };
 
 // 确定显示的摘要内容和来源类型
-const postSlug = getPostSlug(post);
 const colophonItems = getPostColophon(post, locale);
 const bannerMarks = colophonItemsAt(colophonItems, 'banner');
 const sealMarks = colophonItemsAt(colophonItems, 'seal');
@@ -190,6 +192,7 @@ if (post.data.description) {
   post={post}
   canonical={canonicalUrl}
   keywords={keywords}
+  openGraph={{ type: 'article', ...(!post.data.cover && { image: generatedOgPath }) }}
 >
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />

@@ -21,6 +21,7 @@ export const RESERVED_ROUTES = new Set([
   'reading',
   'now',
   'uses',
+  'og',
   'editor',
   '404',
   // Special files
