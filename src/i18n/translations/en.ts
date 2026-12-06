@@ -514,6 +514,8 @@ export const uiStrings: UIStrings = {
   'reading.totalDuration': 'Reading Time',
   'reading.wereadSynced': 'Synced from WeRead · {date} · {count} books',
   'reading.highlightsCount': '{count} highlights',
+  'reading.shelfHint': 'Click any book to inspect notes & highlights',
+  'reading.closeDetail': 'Close details',
 
   // Now & Uses (/now, /uses)
   'now.title': 'Now',

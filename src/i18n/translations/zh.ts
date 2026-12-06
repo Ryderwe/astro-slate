@@ -512,6 +512,8 @@ export const uiStrings = {
   'reading.totalDuration': '累计阅读',
   'reading.wereadSynced': '微信读书已同步 · {date} · {count} 本',
   'reading.highlightsCount': '{count} 条划线笔记',
+  'reading.shelfHint': '点击书本可查看完整书评与划线笔记',
+  'reading.closeDetail': '关闭详情',
 
   // Now & Uses (/now, /uses)
   'now.title': '近况',

@@ -516,6 +516,8 @@ export const uiStrings: UIStrings = {
   'reading.totalDuration': '累計読書',
   'reading.wereadSynced': 'WeRead 同期済み · {date} · {count} 冊',
   'reading.highlightsCount': 'ハイライト {count} 件',
+  'reading.shelfHint': '本をクリックすると感想やハイライトを表示します',
+  'reading.closeDetail': '閉じる',
 
   // Now & Uses (/now, /uses)
   'now.title': 'いま (Now)',

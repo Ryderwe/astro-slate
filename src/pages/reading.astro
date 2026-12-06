@@ -104,7 +104,7 @@ const activeSources: ReadingSource[] = hasWeread ? (['weread', 'manual'] as cons
                 aria-pressed="true"
                 title={t(locale, 'reading.view.shelf')}
               >
-                <Icon name="ri:layout-grid-line" class="size-3.5" aria-hidden="true" />
+                <Icon name="ri:book-shelf-line" class="size-3.5" aria-hidden="true" />
                 <span>{t(locale, 'reading.view.shelf')}</span>
               </button>
               <button
@@ -123,7 +123,10 @@ const activeSources: ReadingSource[] = hasWeread ? (['weread', 'manual'] as cons
       </PageIntro>
 
       <div class="reading-subbar">
-        {intro && <p class="reading-intro">{intro}</p>}
+        <div class="reading-subbar-left">
+          {intro && <p class="reading-intro">{intro}</p>}
+          <p class="reading-shelf-hint">{t(locale, 'reading.shelfHint')}</p>
+        </div>
         {weread.syncedAt && weread.bookCount > 0 && (
           <div class="reading-weread-banner">
             <Icon name="ri:book-marked-line" class="size-3.5 shrink-0" aria-hidden="true" />
@@ -139,50 +142,100 @@ const activeSources: ReadingSource[] = hasWeread ? (['weread', 'manual'] as cons
 
       {items.length > 0 ? (
         <div class="reading-items" data-reading-items>
-          {items.map((item) => {
+          {items.map((item, orderIndex) => {
             const durationText = formatReadingDuration(item.readingTimeSeconds, locale);
             const coverTone = pickCoverTone(item.title);
+            const detailPayload = JSON.stringify({
+              title: item.title,
+              creator: item.creator,
+              typeLabel: t(locale, `reading.type.${item.type}`),
+              status: item.status,
+              statusLabel: t(locale, `reading.status.${item.status}`),
+              source: item.source,
+              sourceLabel: t(locale, `reading.source.${item.source}`),
+              date: item.date,
+              rating: item.rating,
+              progress: item.progress,
+              duration: durationText || undefined,
+              note: item.note,
+              link: item.link,
+              cover: item.cover,
+              tone: coverTone,
+              tags: item.tags,
+              highlights: item.highlights ?? [],
+            });
             return (
               <article
                 class="reading-card motion-reveal"
                 data-reading-card
+                data-reading-order={orderIndex}
                 data-reading-type={item.type}
                 data-reading-status={item.status}
                 data-reading-source={item.source}
+                data-book-detail={detailPayload}
               >
-                <div class="reading-cover-stage" data-tone={coverTone}>
-                  {item.cover ? (
-                    <img
-                      src={item.cover}
-                      alt={item.title}
-                      class="reading-cover-img"
-                      loading="lazy"
-                      decoding="async"
-                      referrerpolicy="no-referrer"
-                    />
-                  ) : (
-                    <div class="reading-cover-fallback" aria-hidden="true">
-                      <span class="reading-cover-spine" />
-                      <span class="reading-cover-badge-type">
-                        <Icon name={TYPE_ICONS[item.type]} class="size-3.5" />
-                        {t(locale, `reading.type.${item.type}`)}
+                <div class="reading-book-wrap">
+                  <div class="reading-cover-stage" data-tone={coverTone}>
+                    {item.cover ? (
+                      <img
+                        src={item.cover}
+                        alt={item.title}
+                        class="reading-cover-img"
+                        loading="lazy"
+                        decoding="async"
+                        referrerpolicy="no-referrer"
+                      />
+                    ) : (
+                      <div class="reading-cover-fallback" aria-hidden="true">
+                        <span class="reading-cover-spine" />
+                        <span class="reading-cover-badge-type">
+                          <Icon name={TYPE_ICONS[item.type]} class="size-3.5" />
+                          {t(locale, `reading.type.${item.type}`)}
+                        </span>
+                        <span class="reading-cover-title">{item.title}</span>
+                        {item.creator && <span class="reading-cover-author">{item.creator}</span>}
+                      </div>
+                    )}
+
+                    {item.source === 'weread' && (
+                      <span class="reading-cover-source">{t(locale, 'reading.source.weread')}</span>
+                    )}
+
+                    {item.highlights && item.highlights.length > 0 && (
+                      <span class="reading-cover-hl-badge" title={t(locale, 'reading.highlightsCount', { count: String(item.highlights.length) })}>
+                        <Icon name="ri:double-quotes-l" class="size-2.5" aria-hidden="true" />
+                        {item.highlights.length}
                       </span>
-                      <span class="reading-cover-title">{item.title}</span>
-                      {item.creator && <span class="reading-cover-author">{item.creator}</span>}
-                    </div>
-                  )}
+                    )}
 
-                  {item.source === 'weread' && (
-                    <span class="reading-cover-source">{t(locale, 'reading.source.weread')}</span>
-                  )}
+                    {item.progress !== undefined && (
+                      <div class="reading-cover-progress" aria-label={`${item.progress}%`}>
+                        <div class="reading-cover-progress-fill" style={`width: ${item.progress}%`} />
+                      </div>
+                    )}
+                  </div>
 
-                  {item.progress !== undefined && (
-                    <div class="reading-cover-progress" aria-label={`${item.progress}%`}>
-                      <div class="reading-cover-progress-fill" style={`width: ${item.progress}%`} />
-                    </div>
-                  )}
+                  {/* Compact museum plaque rendered under the shelf plank in Cabinet view */}
+                  <div class="reading-shelf-plaque">
+                    <span class="reading-plaque-title" title={item.title}>{item.title}</span>
+                    <span class="reading-plaque-meta">
+                      <span class="reading-plaque-dot" data-status={item.status} aria-hidden="true" />
+                      {item.progress !== undefined ? (
+                        <span>{item.progress}%</span>
+                      ) : (
+                        <span>{t(locale, `reading.status.${item.status}`)}</span>
+                      )}
+                      {durationText && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>{durationText}</span>
+                        </>
+                      )}
+                    </span>
+                  </div>
                 </div>
 
+                {/* Full editorial details rendered in List view */}
                 <div class="reading-main">
                   <header class="reading-header">
                     <div class="reading-title-group">
@@ -281,94 +334,28 @@ const activeSources: ReadingSource[] = hasWeread ? (['weread', 'manual'] as cons
       <p class="reading-empty" data-reading-empty hidden={items.length > 0}>
         {t(locale, 'reading.empty')}
       </p>
+
+      {/* Book Inspector Modal (opened when clicking a book on the Cabinet shelf) */}
+      <div class="reading-modal-backdrop" data-book-modal hidden role="dialog" aria-modal="true">
+        <div class="reading-modal-panel">
+          <button
+            type="button"
+            class="reading-modal-close"
+            data-book-modal-close
+            aria-label={t(locale, 'reading.closeDetail')}
+            title={t(locale, 'reading.closeDetail')}
+          >
+            <Icon name="ri:close-line" class="size-5" aria-hidden="true" />
+          </button>
+          <div class="reading-modal-body" data-book-modal-body></div>
+        </div>
+      </div>
     </div>
   </TwoColumnLayout>
 </Layout>
 
 <script>
-  function setupReadingPage() {
-    const root = document.querySelector<HTMLElement>('[data-reading-root]');
-    if (!root || root.dataset.readingReady === 'true') return;
-    root.dataset.readingReady = 'true';
-
-    const params = new URL(window.location.href).searchParams;
-    let selectedType = params.get('type') ?? '';
-    let selectedStatus = params.get('status') ?? '';
-    let selectedSource = params.get('source') ?? '';
-    let selectedView = params.get('view') === 'list' ? 'list' : 'shelf';
-
-    const applyState = (syncUrl: boolean) => {
-      root.dataset.view = selectedView;
-      let visible = 0;
-
-      for (const card of root.querySelectorAll<HTMLElement>('[data-reading-card]')) {
-        const matchType = !selectedType || card.dataset.readingType === selectedType;
-        const matchStatus = !selectedStatus || card.dataset.readingStatus === selectedStatus;
-        const matchSource = !selectedSource || card.dataset.readingSource === selectedSource;
-        const shown = matchType && matchStatus && matchSource;
-        card.hidden = !shown;
-        if (shown) visible += 1;
-      }
-
-      for (const btn of root.querySelectorAll<HTMLButtonElement>('[data-reading-type]')) {
-        btn.setAttribute('aria-pressed', String((btn.dataset.readingType ?? '') === selectedType));
-      }
-      for (const btn of root.querySelectorAll<HTMLButtonElement>('[data-reading-status]')) {
-        btn.setAttribute('aria-pressed', String((btn.dataset.readingStatus ?? '') === selectedStatus));
-      }
-      for (const btn of root.querySelectorAll<HTMLButtonElement>('[data-reading-source]')) {
-        btn.setAttribute('aria-pressed', String((btn.dataset.readingSource ?? '') === selectedSource));
-      }
-      for (const btn of root.querySelectorAll<HTMLButtonElement>('[data-reading-view]')) {
-        btn.setAttribute('aria-pressed', String(btn.dataset.readingView === selectedView));
-      }
-
-      const empty = root.querySelector<HTMLElement>('[data-reading-empty]');
-      if (empty) empty.hidden = visible > 0;
-
-      if (syncUrl) {
-        const url = new URL(window.location.href);
-        if (selectedType) url.searchParams.set('type', selectedType);
-        else url.searchParams.delete('type');
-        if (selectedStatus) url.searchParams.set('status', selectedStatus);
-        else url.searchParams.delete('status');
-        if (selectedSource) url.searchParams.set('source', selectedSource);
-        else url.searchParams.delete('source');
-        if (selectedView === 'list') url.searchParams.set('view', 'list');
-        else url.searchParams.delete('view');
-        window.history.replaceState(null, '', url.toString());
-      }
-    };
-
-    applyState(false);
-
-    root.addEventListener('click', (event) => {
-      const target = event.target as Element | null;
-      const viewBtn = target?.closest<HTMLButtonElement>('[data-reading-view]');
-      if (viewBtn && root.contains(viewBtn)) {
-        selectedView = viewBtn.dataset.readingView === 'list' ? 'list' : 'shelf';
-        applyState(true);
-        return;
-      }
-      const typeBtn = target?.closest<HTMLButtonElement>('[data-reading-type]');
-      if (typeBtn && root.contains(typeBtn)) {
-        selectedType = typeBtn.dataset.readingType ?? '';
-        applyState(true);
-        return;
-      }
-      const statusBtn = target?.closest<HTMLButtonElement>('[data-reading-status]');
-      if (statusBtn && root.contains(statusBtn)) {
-        selectedStatus = statusBtn.dataset.readingStatus ?? '';
-        applyState(true);
-        return;
-      }
-      const sourceBtn = target?.closest<HTMLButtonElement>('[data-reading-source]');
-      if (sourceBtn && root.contains(sourceBtn)) {
-        selectedSource = sourceBtn.dataset.readingSource ?? '';
-        applyState(true);
-      }
-    });
-  }
+  import { setupReadingPage } from '@lib/reading-shelf';
 
   if (document.readyState !== 'loading') setupReadingPage();
   document.addEventListener('astro:page-load', setupReadingPage);

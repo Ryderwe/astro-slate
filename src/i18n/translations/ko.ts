@@ -514,6 +514,8 @@ export const uiStrings = {
   'reading.totalDuration': '누적 독서',
   'reading.wereadSynced': 'WeRead 동기화됨 · {date} · {count}권',
   'reading.highlightsCount': '하이라이트 {count}개',
+  'reading.shelfHint': '책을 클릭하면 메모와 하이라이트를 볼 수 있습니다',
+  'reading.closeDetail': '닫기',
 
   // Now & Uses (/now, /uses)
   'now.title': '지금 (Now)',
