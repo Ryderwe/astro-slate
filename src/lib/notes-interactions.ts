@@ -167,7 +167,41 @@ export function setupNotesPage(): void {
       return;
     }
 
-    // 4. Copy note anchor permalink
+    // 4. Export note as share card PNG
+    const shareButton = target?.closest<HTMLButtonElement>('[data-note-share-card]');
+    if (shareButton && root.contains(shareButton)) {
+      if (shareButton.dataset.busy === 'true') return;
+      shareButton.dataset.busy = 'true';
+      try {
+        const { downloadShareCard } = await import('@lib/share-card');
+        const hash = shareButton.dataset.shareAnchor ?? '';
+        const shareUrl = new URL(hash, window.location.href).href;
+        await downloadShareCard({
+          kind: 'note',
+          author: shareButton.dataset.shareAuthor ?? '',
+          siteName: shareButton.dataset.shareSite ?? document.title,
+          date: shareButton.dataset.shareDate ?? '',
+          mood: shareButton.dataset.shareMood || undefined,
+          location: shareButton.dataset.shareLocation || undefined,
+          tags: (shareButton.dataset.shareTags ?? '').split('|').filter(Boolean),
+          body: shareButton.dataset.shareBody ?? '',
+          url: shareUrl,
+        });
+        shareButton.dataset.copied = 'true';
+        shareButton.title = shareButton.dataset.shareDoneLabel ?? shareButton.title;
+        window.setTimeout(() => {
+          delete shareButton.dataset.copied;
+          shareButton.title = shareButton.dataset.shareLabel ?? shareButton.title;
+        }, 1600);
+      } catch (error) {
+        console.error('[Notes] Failed to export share card:', error);
+      } finally {
+        delete shareButton.dataset.busy;
+      }
+      return;
+    }
+
+    // 5. Copy note anchor permalink
     const copyButton = target?.closest<HTMLButtonElement>('[data-note-copy-link]');
     if (copyButton && root.contains(copyButton)) {
       const hash = copyButton.dataset.noteCopyLink ?? '';

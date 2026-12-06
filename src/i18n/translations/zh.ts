@@ -529,6 +529,11 @@ export const uiStrings = {
   'command.urlCopied': '页面链接已复制',
   'command.themeSwitched': '主题模式已切换',
 
+  // Share Card Export
+  'shareCard.export': '导出分享图',
+  'shareCard.exported': '分享卡片已导出',
+  'shareCard.failed': '导出分享卡片失败',
+
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': '碎碎念',
   'moments.title': '碎碎念',

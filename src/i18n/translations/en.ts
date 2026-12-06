@@ -531,6 +531,11 @@ export const uiStrings: UIStrings = {
   'command.urlCopied': 'Page URL copied',
   'command.themeSwitched': 'Theme switched',
 
+  // Share Card Export
+  'shareCard.export': 'Export Share Card',
+  'shareCard.exported': 'Share card downloaded',
+  'shareCard.failed': 'Failed to export share card',
+
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': 'Moments',
   'moments.title': 'Moments',

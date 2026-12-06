@@ -531,6 +531,11 @@ export const uiStrings = {
   'command.urlCopied': '페이지 링크를 복사했습니다',
   'command.themeSwitched': '테마가 전환되었습니다',
 
+  // Share Card Export
+  'shareCard.export': '공유 이미지 내보내기',
+  'shareCard.exported': '공유 카드를 저장했습니다',
+  'shareCard.failed': '공유 카드 내보내기에 실패했습니다',
+
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': '모먼트',
   'moments.title': '모먼트',

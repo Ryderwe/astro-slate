@@ -13,6 +13,7 @@ import {
   RiDownload2Line,
   RiErrorWarningLine,
   RiFileCopyLine,
+  RiImage2Line,
   RiQuillPenLine,
 } from 'react-icons/ri';
 import {
@@ -32,6 +33,15 @@ interface LocalEditorLink {
   href: string;
 }
 
+interface PostShareCardMeta {
+  title: string;
+  excerpt: string;
+  author: string;
+  siteName: string;
+  date: string;
+  tags: string[];
+}
+
 interface PostMarkdownActionsProps {
   locale: string;
   /** Same-origin path to the raw source, e.g. `/post/note/foo.md`. */
@@ -43,6 +53,8 @@ interface PostMarkdownActionsProps {
   editorHref?: string;
   /** Dev-only deep links into local editors. */
   localEditors?: LocalEditorLink[];
+  /** Metadata for one-click PNG share card export. */
+  shareCard?: PostShareCardMeta;
 }
 
 type Status = 'idle' | 'busy' | 'copied' | 'downloaded' | 'failed';
@@ -93,6 +105,7 @@ export default function PostMarkdownActions({
   download,
   editorHref,
   localEditors = [],
+  shareCard,
 }: PostMarkdownActionsProps) {
   const { t } = useTranslation(locale);
   const [status, setStatus] = useState<Status>('idle');
@@ -116,9 +129,30 @@ export default function PostMarkdownActions({
     }
   };
 
+  const handleShareCard = async () => {
+    if (!shareCard) return;
+    try {
+      const { downloadShareCard } = await import('@lib/share-card');
+      await downloadShareCard({
+        kind: 'post',
+        title: shareCard.title,
+        body: shareCard.excerpt,
+        author: shareCard.author,
+        siteName: shareCard.siteName,
+        date: shareCard.date,
+        tags: shareCard.tags,
+        url: window.location.href,
+      });
+      void import('sonner').then(({ toast }) => toast.success(t('shareCard.exported'))).catch(() => {});
+    } catch {
+      void import('sonner').then(({ toast }) => toast.error(t('shareCard.failed'))).catch(() => {});
+    }
+  };
+
   const copyLabel = t('post.markdown.copy');
   const downloadLabel = t('post.markdown.download');
   const editorLabel = t('post.markdown.openInEditor');
+  const shareCardLabel = t('shareCard.export');
   const announcement = {
     idle: '',
     busy: '',
@@ -129,7 +163,8 @@ export default function PostMarkdownActions({
 
   const menuDownload = copy && download;
   const menuEditor = Boolean((copy || download) && editorHref);
-  const hasMenu = menuDownload || menuEditor || localEditors.length > 0;
+  const menuShareCard = Boolean(shareCard);
+  const hasMenu = menuDownload || menuEditor || menuShareCard || localEditors.length > 0;
   const primaryClass = cn(capsule, focusRing, hasMenu ? 'rounded-l-full' : 'rounded-full');
   const iconClass = 'size-3.5 shrink-0';
 
@@ -203,9 +238,15 @@ export default function PostMarkdownActions({
                   </a>
                 </DropdownMenuItem>
               )}
+              {menuShareCard && (
+                <DropdownMenuItem className="cursor-pointer" onSelect={() => void handleShareCard()}>
+                  <RiImage2Line aria-hidden="true" />
+                  {shareCardLabel}
+                </DropdownMenuItem>
+              )}
               {localEditors.length > 0 && (
                 <>
-                  {(menuDownload || menuEditor) && <DropdownMenuSeparator />}
+                  {(menuDownload || menuEditor || menuShareCard) && <DropdownMenuSeparator />}
                   <DropdownMenuLabel className="text-muted-foreground text-xs">
                     {t('post.markdown.localEditors')}
                   </DropdownMenuLabel>

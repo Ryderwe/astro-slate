@@ -30,7 +30,7 @@ import { getPostColophon } from '@lib/content/post-colophon';
 import { getLocalEditorHref, getPostSourceFilename, getPostSourcePath, isPostSourcePublic } from '@lib/content/post-source';
 import { getAdjacentSeriesPosts } from '@lib/content/posts';
 import { toPostRef } from '@lib/content/transforms';
-import { formatForSeo } from '@lib/date';
+import { displayDate, formatForSeo } from '@lib/date';
 import { encodeSlug } from '@lib/route';
 import { getPostOgImagePath } from '@lib/seo/og-card';
 import { getOgImageUrl } from '@lib/seo/og-image';
@@ -240,6 +240,14 @@ if (post.data.description) {
               download={postActionsConfig.downloadMarkdown}
               editorHref={postEditorHref}
               localEditors={localEditors}
+              shareCard={{
+                title,
+                excerpt: finalDescription,
+                author: siteConfig.author ?? siteConfig.name,
+                siteName: siteConfig.title,
+                date: displayDate.date(date),
+                tags: tags.slice(0, 5),
+              }}
             />
           )
         }

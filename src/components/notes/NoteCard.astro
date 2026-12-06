@@ -31,6 +31,10 @@ const tags = (note.data.tags ?? []).map((tag) => tag.trim()).filter(Boolean);
 const isDraft = import.meta.env.DEV && note.data.draft === true;
 const copyLabel = t(locale, 'notes.copyLink');
 const copiedLabel = t(locale, 'common.copied');
+const shareCardLabel = t(locale, 'shareCard.export');
+const shareCardDoneLabel = t(locale, 'shareCard.exported');
+const shareBody = extractNoteExcerpt(note.body, 500);
+const shareDate = displayDate.datetime(note.data.date);
 const searchText = [
   extractNoteExcerpt(note.body, 400),
   ...tags,
@@ -85,6 +89,25 @@ const searchText = [
 
       <div class="note-time-group">
         <time datetime={note.data.date.toISOString()}>{displayDate.datetime(note.data.date)}</time>
+        <button
+          type="button"
+          class="note-copy-link"
+          data-note-share-card
+          data-share-anchor={`#${anchorId}`}
+          data-share-author={siteConfig.name}
+          data-share-site={siteConfig.title}
+          data-share-date={shareDate}
+          data-share-mood={note.data.mood ?? ''}
+          data-share-location={note.data.location ?? ''}
+          data-share-tags={tags.join('|')}
+          data-share-body={shareBody}
+          data-share-label={shareCardLabel}
+          data-share-done-label={shareCardDoneLabel}
+          aria-label={shareCardLabel}
+          title={shareCardLabel}
+        >
+          <Icon name="ri:image-2-line" class="size-3.5" aria-hidden="true" />
+        </button>
         <button
           type="button"
           class="note-copy-link"

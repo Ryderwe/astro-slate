@@ -533,6 +533,11 @@ export const uiStrings: UIStrings = {
   'command.urlCopied': 'URLをコピーしました',
   'command.themeSwitched': 'テーマを切り替えました',
 
+  // Share Card Export
+  'shareCard.export': '共有画像を書き出す',
+  'shareCard.exported': '共有画像を保存しました',
+  'shareCard.failed': '共有画像の書き出しに失敗しました',
+
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': 'つぶやき',
   'moments.title': 'つぶやき',
