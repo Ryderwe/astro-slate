@@ -577,6 +577,10 @@ navigation:
     nameKey: nav.projects
     path: /projects
     icon: ri:code-box-line
+  - name: 书影
+    nameKey: nav.reading
+    path: /reading
+    icon: ri:book-open-line
   # Optional explicit Moments position. When omitted, enabled Moments is inserted after Archives.
   # - feature: moments
   #   icon: ri:chat-smile-3-fill
@@ -895,6 +899,72 @@ projects:
         - Pagefind
         - Shiki
       repo: https://github.com/Ryderwe/techlog-blog
+
+# =============================================================================
+# Reading & Film Log (/reading)
+# 书影阅读清单配置
+# =============================================================================
+reading:
+  intro: 记录读过的技术书籍、人文社科与值得回味的电影和纪录片。
+  items:
+    - title: Designing Data-Intensive Applications
+      creator: Martin Kleppmann
+      type: book
+      status: reading
+      rating: 5
+      date: '2026-11'
+      note: 分布式存储、复制与流处理的基石读物，每重读一遍都有新的系统设计启发。
+      tags:
+        - 分布式系统
+        - 架构
+    - title: A Philosophy of Software Design
+      creator: John Ousterhout
+      type: book
+      status: done
+      rating: 5
+      date: '2026-08'
+      note: 深模块（Deep Modules）理念对控制代码复杂度极具指导意义。
+      tags:
+        - 软件工程
+        - 方法论
+    - title: 思考，快与慢
+      creator: Daniel Kahneman
+      type: book
+      status: done
+      rating: 4
+      date: '2026-04'
+      note: 系统 1 与系统 2 的框架帮助识别日常判断中的认知偏差。
+      tags:
+        - 心理学
+        - 决策
+    - title: 奥本海默 (Oppenheimer)
+      creator: Christopher Nolan
+      type: movie
+      status: done
+      rating: 5
+      date: '2025-12'
+      note: 双线剪辑与配乐张力极强，将科学理想与历史重量压缩在三小时里。
+      tags:
+        - 传记
+        - 历史
+    - title: AlphaGo
+      creator: Greg Kohs
+      type: doc
+      status: done
+      rating: 5
+      date: '2025-09'
+      note: 记录 AI 里程碑时刻的经典纪录片，李世石第 78 手依然令人动容。
+      tags:
+        - 人工智能
+        - 纪录片
+    - title: Crafting Interpreters
+      creator: Robert Nystrom
+      type: book
+      status: wish
+      note: 计划利用周末从头手写一个字节码虚拟机。
+      tags:
+        - 编译原理
+        - 语言设计
 
 # =============================================================================
 # Development Tools (Dev Only)

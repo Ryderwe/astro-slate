@@ -18,6 +18,7 @@ export const RESERVED_ROUTES = new Set([
   'music',
   'notes',
   'projects',
+  'reading',
   'editor',
   '404',
   // Special files

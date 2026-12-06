@@ -1,0 +1,215 @@
+---
+import PageIntro from '@components/common/PageIntro.astro';
+import HomeSider from '@components/layout/HomeSider.astro';
+import Cover from '@components/ui/cover/Cover.astro';
+import { Layout, TwoColumnLayout } from '@layouts/index';
+import { summarizeReadingItems } from '@lib/config/reading';
+import { readingConfig, siteConfig } from '@lib/config/site';
+import type { ReadingMediaType, ReadingStatus } from '@lib/config/types';
+import { Icon } from 'astro-icon/components';
+import { defaultLocale, t } from '@/i18n';
+
+interface Props {
+  locale?: string;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const { items, intro } = readingConfig;
+const summary = summarizeReadingItems(items);
+
+const TYPE_ICONS: Record<ReadingMediaType, string> = {
+  book: 'ri:book-2-line',
+  movie: 'ri:film-line',
+  doc: 'ri:vidicon-2-line',
+};
+
+const stats = [
+  { value: items.length, label: t(locale, 'reading.countUnit') },
+  ...(summary.byStatus.reading > 0 ? [{ value: summary.byStatus.reading, label: t(locale, 'reading.status.reading') }] : []),
+  ...(summary.byStatus.done > 0 ? [{ value: summary.byStatus.done, label: t(locale, 'reading.status.done') }] : []),
+];
+
+const activeTypes: ReadingMediaType[] = (['book', 'movie', 'doc'] as const).filter((type) => summary.byType[type] > 0);
+const activeStatuses: ReadingStatus[] = (['reading', 'done', 'wish'] as const).filter((status) => summary.byStatus[status] > 0);
+---
+
+<Layout
+  locale={locale}
+  title={`${t(locale, 'reading.title')} | ${siteConfig.title}`}
+  description={intro ?? t(locale, 'reading.description')}
+>
+  <TwoColumnLayout showPostFooter={false}>
+    <Cover compact slot="cover" title={t(locale, 'reading.title')} />
+    <HomeSider slot="sider" />
+    <div class="index-surface shadow-box" data-reading-root>
+      <PageIntro stats={stats}>
+        <div class="reading-toolbar" slot="tools">
+          {activeTypes.length > 1 && (
+            <div class="index-tabs index-tabs-quiet" role="group" aria-label={t(locale, 'reading.filterByType')}>
+              <button type="button" data-reading-type="" aria-pressed="true">
+                {t(locale, 'tag.all')}<sup>{items.length}</sup>
+              </button>
+              {activeTypes.map((type) => (
+                <button type="button" data-reading-type={type} aria-pressed="false">
+                  {t(locale, `reading.type.${type}`)}<sup>{summary.byType[type]}</sup>
+                </button>
+              ))}
+            </div>
+          )}
+
+          {activeStatuses.length > 1 && (
+            <div class="reading-status-pills" role="group" aria-label={t(locale, 'reading.filterByStatus')}>
+              <button type="button" class="reading-status-pill" data-reading-status="" aria-pressed="true">
+                {t(locale, 'tag.all')}
+              </button>
+              {activeStatuses.map((status) => (
+                <button type="button" class="reading-status-pill" data-reading-status={status} aria-pressed="false">
+                  {t(locale, `reading.status.${status}`)}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </PageIntro>
+
+      {intro && <p class="reading-intro">{intro}</p>}
+
+      {items.length > 0 ? (
+        <div class="reading-list">
+          {items.map((item) => (
+            <article
+              class="reading-card motion-reveal"
+              data-reading-card
+              data-reading-type={item.type}
+              data-reading-status={item.status}
+            >
+              <div class="reading-type-icon" aria-hidden="true">
+                <Icon name={TYPE_ICONS[item.type]} class="size-4" />
+              </div>
+
+              <div class="reading-main">
+                <header class="reading-header">
+                  <div class="reading-title-group">
+                    <h2 class="reading-title">
+                      {item.link ? (
+                        <a
+                          href={item.link}
+                          target={item.link.startsWith('http') ? '_blank' : undefined}
+                          rel={item.link.startsWith('http') ? 'noopener noreferrer' : undefined}
+                        >
+                          {item.title}
+                          <Icon name="ri:arrow-right-up-line" class="inline size-3.5 opacity-60" aria-hidden="true" />
+                        </a>
+                      ) : (
+                        item.title
+                      )}
+                    </h2>
+                    {item.creator && <span class="reading-creator">{item.creator}</span>}
+                  </div>
+
+                  <div class="reading-meta-right">
+                    <span class="reading-status-badge" data-status={item.status}>
+                      {t(locale, `reading.status.${item.status}`)}
+                    </span>
+                    {item.date && <span class="reading-date">{item.date}</span>}
+                  </div>
+                </header>
+
+                {item.rating !== undefined && (
+                  <div class="reading-rating" aria-label={`${item.rating} / 5`}>
+                    {Array.from({ length: 5 }, (_, idx) => (
+                      <Icon
+                        name={idx < item.rating! ? 'ri:star-fill' : 'ri:star-line'}
+                        class={idx < item.rating! ? 'reading-star-filled size-3.5' : 'reading-star-empty size-3.5'}
+                        aria-hidden="true"
+                      />
+                    ))}
+                  </div>
+                )}
+
+                {item.note && <p class="reading-note">{item.note}</p>}
+
+                <footer class="reading-footer">
+                  <span class="reading-type-label">{t(locale, `reading.type.${item.type}`)}</span>
+                  {item.tags.length > 0 && (
+                    <div class="reading-tags">
+                      {item.tags.map((tag) => (
+                        <span class="reading-tag">#{tag}</span>
+                      ))}
+                    </div>
+                  )}
+                </footer>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : null}
+
+      <p class="reading-empty" data-reading-empty hidden={items.length > 0}>
+        {t(locale, 'reading.empty')}
+      </p>
+    </div>
+  </TwoColumnLayout>
+</Layout>
+
+<script>
+  function setupReadingPage() {
+    const root = document.querySelector<HTMLElement>('[data-reading-root]');
+    if (!root || root.dataset.readingReady === 'true') return;
+    root.dataset.readingReady = 'true';
+
+    const params = new URL(window.location.href).searchParams;
+    let selectedType = params.get('type') ?? '';
+    let selectedStatus = params.get('status') ?? '';
+
+    const applyFilters = (syncUrl: boolean) => {
+      let visible = 0;
+      for (const card of root.querySelectorAll<HTMLElement>('[data-reading-card]')) {
+        const matchType = !selectedType || card.dataset.readingType === selectedType;
+        const matchStatus = !selectedStatus || card.dataset.readingStatus === selectedStatus;
+        const shown = matchType && matchStatus;
+        card.hidden = !shown;
+        if (shown) visible += 1;
+      }
+
+      for (const btn of root.querySelectorAll<HTMLButtonElement>('[data-reading-type]')) {
+        btn.setAttribute('aria-pressed', String((btn.dataset.readingType ?? '') === selectedType));
+      }
+      for (const btn of root.querySelectorAll<HTMLButtonElement>('[data-reading-status]')) {
+        btn.setAttribute('aria-pressed', String((btn.dataset.readingStatus ?? '') === selectedStatus));
+      }
+
+      const empty = root.querySelector<HTMLElement>('[data-reading-empty]');
+      if (empty) empty.hidden = visible > 0;
+
+      if (syncUrl) {
+        const url = new URL(window.location.href);
+        if (selectedType) url.searchParams.set('type', selectedType);
+        else url.searchParams.delete('type');
+        if (selectedStatus) url.searchParams.set('status', selectedStatus);
+        else url.searchParams.delete('status');
+        window.history.replaceState(null, '', url.toString());
+      }
+    };
+
+    if (selectedType || selectedStatus) applyFilters(false);
+
+    root.addEventListener('click', (event) => {
+      const target = event.target as Element | null;
+      const typeBtn = target?.closest<HTMLButtonElement>('[data-reading-type]');
+      if (typeBtn && root.contains(typeBtn)) {
+        selectedType = typeBtn.dataset.readingType ?? '';
+        applyFilters(true);
+        return;
+      }
+      const statusBtn = target?.closest<HTMLButtonElement>('[data-reading-status]');
+      if (statusBtn && root.contains(statusBtn)) {
+        selectedStatus = statusBtn.dataset.readingStatus ?? '';
+        applyFilters(true);
+      }
+    });
+  }
+
+  if (document.readyState !== 'loading') setupReadingPage();
+  document.addEventListener('astro:page-load', setupReadingPage);
+</script>

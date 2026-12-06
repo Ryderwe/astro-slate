@@ -17,6 +17,7 @@ import { normalizeFriendGroups } from './friends';
 import { normalizeMotionConfig } from './motion';
 import { normalizePostActionsConfig } from './post-actions';
 import { normalizeProjectsConfig } from './projects';
+import { normalizeReadingConfig } from './reading';
 import { RESERVED_ROUTES } from './reserved-routes';
 import type { I18nConfig, ResolvedContentConfig, ResolvedMotionConfig, ResolvedSiteConfig } from './types';
 
@@ -57,6 +58,8 @@ export const colophonConfig = normalizeColophonConfig(yamlConfig.colophon);
 export const postActionsConfig = normalizePostActionsConfig(yamlConfig.postActions);
 
 export const projectsConfig = normalizeProjectsConfig(yamlConfig.projects);
+
+export const readingConfig = normalizeReadingConfig(yamlConfig.reading);
 
 /**
  * Site timezone in IANA format.

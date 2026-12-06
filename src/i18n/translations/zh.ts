@@ -37,6 +37,7 @@ export const uiStrings = {
   'nav.weekly': '周刊',
   'nav.notes': '随手记',
   'nav.projects': '项目',
+  'nav.reading': '书影',
   'nav.bangumi': '追番',
 
   // ── Common ──────────────────────────────────────────────────
@@ -485,6 +486,20 @@ export const uiStrings = {
   'projects.status.maintained': '持续维护',
   'projects.status.wip': '构建中',
   'projects.status.archived': '已归档',
+
+  // Reading (/reading)
+  'reading.title': '书影',
+  'reading.description': '技术书籍、人文阅读与精选电影纪录片清单',
+  'reading.countUnit': '部作品',
+  'reading.filterByType': '按类别筛选书影',
+  'reading.filterByStatus': '按进度筛选书影',
+  'reading.type.book': '书籍',
+  'reading.type.movie': '电影',
+  'reading.type.doc': '纪录片',
+  'reading.status.reading': '在读/在看',
+  'reading.status.done': '已读/已看',
+  'reading.status.wish': '想读/想看',
+  'reading.empty': '暂无匹配的书影记录',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': '碎碎念',

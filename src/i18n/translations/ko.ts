@@ -40,6 +40,7 @@ export const uiStrings = {
   'nav.weekly': '주간지',
   'nav.notes': '짧은 기록',
   'nav.projects': '프로젝트',
+  'nav.reading': '독서·영화',
   'nav.bangumi': '감상 기록',
 
   // ── Common ──────────────────────────────────────────────────
@@ -487,6 +488,20 @@ export const uiStrings = {
   'projects.status.maintained': '유지보수 중',
   'projects.status.wip': '작업 중',
   'projects.status.archived': '보관됨',
+
+  // Reading (/reading)
+  'reading.title': '독서·영화',
+  'reading.description': '읽은 책과 인상 깊게 본 영화·다큐멘터리 기록',
+  'reading.countUnit': '개의 기록',
+  'reading.filterByType': '종류별 필터',
+  'reading.filterByStatus': '상태별 필터',
+  'reading.type.book': '도서',
+  'reading.type.movie': '영화',
+  'reading.type.doc': '다큐멘터리',
+  'reading.status.reading': '진행 중',
+  'reading.status.done': '완료',
+  'reading.status.wish': '위시리스트',
+  'reading.empty': '일치하는 기록이 없습니다',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': '모먼트',

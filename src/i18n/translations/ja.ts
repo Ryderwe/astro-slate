@@ -42,6 +42,7 @@ export const uiStrings: UIStrings = {
   'nav.weekly': '週刊',
   'nav.notes': 'メモ',
   'nav.projects': 'プロジェクト',
+  'nav.reading': '読書・映画',
   'nav.bangumi': 'オタ活の記録',
 
   // ── 一般 ──────────────────────────────────────────────────
@@ -489,6 +490,20 @@ export const uiStrings: UIStrings = {
   'projects.status.maintained': 'メンテ中',
   'projects.status.wip': '試作中',
   'projects.status.archived': 'アーカイブ',
+
+  // Reading (/reading)
+  'reading.title': '読書・映画',
+  'reading.description': '読んだ技術書・書籍や観た映画・ドキュメンタリーの記録',
+  'reading.countUnit': '件の記録',
+  'reading.filterByType': '種類で絞り込む',
+  'reading.filterByStatus': '状態で絞り込む',
+  'reading.type.book': '書籍',
+  'reading.type.movie': '映画',
+  'reading.type.doc': 'ドキュメンタリー',
+  'reading.status.reading': '進行中',
+  'reading.status.done': '完了',
+  'reading.status.wish': '気になる',
+  'reading.empty': '一致する記録がありません',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': 'つぶやき',

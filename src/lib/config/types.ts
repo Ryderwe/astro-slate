@@ -718,6 +718,41 @@ export interface ResolvedProjectsConfig {
 }
 
 // =============================================================================
+// Reading & Film Log Configuration (/reading)
+// =============================================================================
+
+export type ReadingMediaType = 'book' | 'movie' | 'doc';
+export type ReadingStatus = 'reading' | 'done' | 'wish';
+
+export interface ReadingItem {
+  title: string;
+  creator?: string;
+  type: ReadingMediaType;
+  status: ReadingStatus;
+  rating?: number;
+  date?: string;
+  note?: string;
+  link?: string;
+  tags: string[];
+}
+
+export interface ReadingConfig {
+  intro?: string;
+  items?: Array<
+    Omit<ReadingItem, 'type' | 'status' | 'tags'> & {
+      type?: ReadingMediaType;
+      status?: ReadingStatus;
+      tags?: string[];
+    }
+  >;
+}
+
+export interface ResolvedReadingConfig {
+  intro?: string;
+  items: ReadingItem[];
+}
+
+// =============================================================================
 // Root Configuration Type
 // =============================================================================
 
@@ -753,6 +788,8 @@ export interface SiteYamlConfig {
   bangumi?: BangumiConfig;
   /** Personal projects portfolio page (/projects) */
   projects?: ProjectsConfig;
+  /** Books, films & documentaries reading list (/reading) */
+  reading?: ReadingConfig;
   christmas?: ChristmasConfig;
   /** Development tools configuration (dev only) */
   dev?: DevConfig;

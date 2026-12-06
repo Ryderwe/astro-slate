@@ -38,6 +38,7 @@ export const uiStrings: UIStrings = {
   'nav.weekly': 'Weekly',
   'nav.notes': 'Notes',
   'nav.projects': 'Projects',
+  'nav.reading': 'Reading',
   'nav.bangumi': 'Bangumi',
 
   // ── Common ──────────────────────────────────────────────────
@@ -487,6 +488,20 @@ export const uiStrings: UIStrings = {
   'projects.status.maintained': 'Maintained',
   'projects.status.wip': 'In Progress',
   'projects.status.archived': 'Archived',
+
+  // Reading (/reading)
+  'reading.title': 'Reading',
+  'reading.description': 'Books, films, and documentaries log with short notes',
+  'reading.countUnit': 'entries',
+  'reading.filterByType': 'Filter by media type',
+  'reading.filterByStatus': 'Filter by status',
+  'reading.type.book': 'Books',
+  'reading.type.movie': 'Films',
+  'reading.type.doc': 'Docs',
+  'reading.status.reading': 'In Progress',
+  'reading.status.done': 'Completed',
+  'reading.status.wish': 'Wishlist',
+  'reading.empty': 'No matching entries found',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': 'Moments',
