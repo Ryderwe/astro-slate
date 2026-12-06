@@ -4,6 +4,10 @@ mood: 思考
 tags:
   - 工程
   - 思考
+link:
+  url: https://docs.astro.build/en/concepts/islands/
+  title: Astro Islands Architecture
+  description: 零运行时默认、按需局部水合的前端架构设计
 ---
 
 > 过早抽象是复杂度的温床，清晰的模块边界才是长期可维护性的前提。

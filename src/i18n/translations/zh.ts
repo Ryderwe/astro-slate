@@ -465,6 +465,10 @@ export const uiStrings = {
   'notes.latestAria': '查看最新随手记',
   'notes.imageOnly': '分享了一组图片',
   'notes.photoCount': '{count} 张图片',
+  'notes.searchPlaceholder': '搜索随手记…',
+  'notes.loadMore': '加载更多',
+  'notes.showingCount': '已显示 {shown} / {total} 条',
+  'notes.noMatch': '没有找到匹配的随手记',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': '碎碎念',

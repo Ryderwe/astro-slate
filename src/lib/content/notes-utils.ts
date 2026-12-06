@@ -1,6 +1,61 @@
-import type { NoteGridLayout, NoteImage, NoteImageInput, NoteTagCount } from '@/types/note';
+import type { NoteGridLayout, NoteImage, NoteImageInput, NoteLink, NoteLinkInput, NoteTagCount } from '@/types/note';
 
 export const MAX_NOTE_IMAGES = 9;
+export const DEFAULT_NOTES_PAGE_SIZE = 10;
+
+/**
+ * Normalize an optional link share card entry into a validated HTTP(S) link object.
+ */
+export function normalizeNoteLink(link?: NoteLinkInput): NoteLink | null {
+  if (!link) return null;
+  const rawUrl = typeof link === 'string' ? link.trim() : (link.url?.trim() ?? '');
+  if (!rawUrl) return null;
+
+  let parsed: URL;
+  try {
+    parsed = new URL(rawUrl);
+  } catch {
+    return null;
+  }
+
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+
+  const fallbackSite = parsed.hostname.replace(/^www\./i, '');
+  if (typeof link === 'string') {
+    const pathPart = parsed.pathname && parsed.pathname !== '/' ? parsed.pathname.replace(/\/$/, '') : '';
+    return {
+      url: parsed.href,
+      title: pathPart ? `${fallbackSite}${pathPart}` : fallbackSite,
+      site: fallbackSite,
+    };
+  }
+
+  const site = link.site?.trim() || fallbackSite;
+  const title = link.title?.trim() || fallbackSite;
+  const description = link.description?.trim() || undefined;
+
+  return {
+    url: parsed.href,
+    title,
+    ...(description ? { description } : {}),
+    site,
+  };
+}
+
+/**
+ * Check whether a note matches the active tag and space-separated search query terms.
+ */
+export function matchesNoteFilters(
+  note: { tags: readonly string[]; searchText: string },
+  selectedTag: string,
+  query: string,
+): boolean {
+  if (selectedTag && !note.tags.includes(selectedTag)) return false;
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (terms.length === 0) return true;
+  const haystack = note.searchText.toLowerCase();
+  return terms.every((term) => haystack.includes(term));
+}
 
 /**
  * Normalize raw frontmatter image entries into `{ src, alt }` items, capped at 9 (WeChat Moments grid limit).

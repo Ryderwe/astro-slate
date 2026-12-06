@@ -467,6 +467,10 @@ export const uiStrings: UIStrings = {
   'notes.latestAria': 'View latest note',
   'notes.imageOnly': 'Shared photos',
   'notes.photoCount': '{count} photos',
+  'notes.searchPlaceholder': 'Search notes…',
+  'notes.loadMore': 'Load more',
+  'notes.showingCount': 'Showing {shown} of {total}',
+  'notes.noMatch': 'No matching notes found',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': 'Moments',

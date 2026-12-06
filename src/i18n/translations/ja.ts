@@ -469,6 +469,10 @@ export const uiStrings: UIStrings = {
   'notes.latestAria': '最新のメモを見る',
   'notes.imageOnly': '写真を共有しました',
   'notes.photoCount': '{count} 枚の写真',
+  'notes.searchPlaceholder': 'メモを検索…',
+  'notes.loadMore': 'もっと見る',
+  'notes.showingCount': '{total} 件中 {shown} 件を表示',
+  'notes.noMatch': '一致するメモがありません',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': 'つぶやき',

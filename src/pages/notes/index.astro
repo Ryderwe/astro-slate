@@ -1,4 +1,5 @@
 ---
+import { Comment } from '@components/comment';
 import PageIntro from '@components/common/PageIntro.astro';
 import HomeSider from '@components/layout/HomeSider.astro';
 import NoteCard from '@components/notes/NoteCard.astro';
@@ -6,6 +7,7 @@ import Cover from '@components/ui/cover/Cover.astro';
 import { Layout, TwoColumnLayout } from '@layouts/index';
 import { siteConfig } from '@lib/config/site';
 import { collectNoteTags, getVisibleNotes } from '@lib/content/notes';
+import { DEFAULT_NOTES_PAGE_SIZE } from '@lib/content/notes-utils';
 import { Icon } from 'astro-icon/components';
 import { defaultLocale, localizedPath, t } from '@/i18n';
 
@@ -37,7 +39,7 @@ const stats = [
   <TwoColumnLayout showPostFooter={false}>
     <Cover compact slot="cover" title={t(locale, 'notes.title')} />
     <HomeSider slot="sider" />
-    <div class="index-surface shadow-box" data-notes-root>
+    <div class="index-surface shadow-box" data-notes-root data-page-size={DEFAULT_NOTES_PAGE_SIZE}>
       <PageIntro stats={stats}>
         <div class="notes-toolbar" slot="tools">
           {tags.length > 0 && (
@@ -52,10 +54,23 @@ const stats = [
               ))}
             </div>
           )}
-          <a href={rssPath} class="notes-rss-link" target="_blank" rel="noopener noreferrer">
-            <Icon name="ri:rss-line" class="size-3.5" aria-hidden="true" />
-            <span>RSS</span>
-          </a>
+          <div class="notes-toolbar-actions">
+            <label class="notes-search-box">
+              <Icon name="ri:search-line" class="notes-search-icon size-3.5" aria-hidden="true" />
+              <input
+                type="search"
+                class="notes-search-input"
+                data-notes-search
+                placeholder={t(locale, 'notes.searchPlaceholder')}
+                aria-label={t(locale, 'notes.searchPlaceholder')}
+                autocomplete="off"
+              />
+            </label>
+            <a href={rssPath} class="notes-rss-link" target="_blank" rel="noopener noreferrer">
+              <Icon name="ri:rss-line" class="size-3.5" aria-hidden="true" />
+              <span>RSS</span>
+            </a>
+          </div>
         </div>
       </PageIntro>
 
@@ -65,9 +80,32 @@ const stats = [
         </div>
       ) : null}
 
-      <p class="notes-empty" data-notes-empty hidden={notes.length > 0}>
+      <div
+        class="notes-pagination"
+        data-notes-pagination
+        data-showing-template={t(locale, 'notes.showingCount')}
+        hidden={notes.length <= DEFAULT_NOTES_PAGE_SIZE}
+      >
+        <span class="notes-pagination-status" data-notes-status></span>
+        <button type="button" class="notes-load-more" data-notes-load-more>
+          <Icon name="ri:arrow-down-s-line" class="size-4" aria-hidden="true" />
+          <span>{t(locale, 'notes.loadMore')}</span>
+        </button>
+      </div>
+
+      <p
+        class="notes-empty"
+        data-notes-empty
+        data-empty-text={t(locale, 'notes.empty')}
+        data-no-match-text={t(locale, 'notes.noMatch')}
+        hidden={notes.length > 0}
+      >
         {t(locale, 'notes.empty')}
       </p>
+
+      <div class="notes-comments">
+        <Comment />
+      </div>
     </div>
   </TwoColumnLayout>
 </Layout>

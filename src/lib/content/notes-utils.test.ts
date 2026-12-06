@@ -5,7 +5,9 @@ import {
   extractNoteExcerpt,
   formatNoteAnchorId,
   getNoteImageGridLayout,
+  matchesNoteFilters,
   normalizeNoteImages,
+  normalizeNoteLink,
   sortNotes,
 } from './notes-utils';
 
@@ -70,4 +72,37 @@ test('extractNoteExcerpt strips Markdown formatting and truncates cleanly', () =
 test('formatNoteAnchorId produces a safe anchor id', () => {
   assert.equal(formatNoteAnchorId('2026/01-hello-world.md'), 'note-2026-01-hello-world');
   assert.equal(formatNoteAnchorId('///'), 'note-item');
+});
+
+test('normalizeNoteLink parses string and object links and rejects unsafe protocols', () => {
+  assert.deepEqual(normalizeNoteLink('https://www.astro.build/blog/astro-5/'), {
+    url: 'https://www.astro.build/blog/astro-5/',
+    title: 'astro.build/blog/astro-5',
+    site: 'astro.build',
+  });
+  assert.deepEqual(
+    normalizeNoteLink({
+      url: 'https://biomejs.dev/',
+      title: 'Biome',
+      description: 'Fast formatter and linter',
+    }),
+    {
+      url: 'https://biomejs.dev/',
+      title: 'Biome',
+      description: 'Fast formatter and linter',
+      site: 'biomejs.dev',
+    },
+  );
+  assert.equal(normalizeNoteLink('javascript:alert(1)'), null);
+  assert.equal(normalizeNoteLink('not-a-url'), null);
+  assert.equal(normalizeNoteLink(undefined), null);
+});
+
+test('matchesNoteFilters evaluates tag and multi-term search queries', () => {
+  const note = { tags: ['工程', '思考'], searchText: '用 Astro 重构博客模块边界 思考' };
+  assert.equal(matchesNoteFilters(note, '', ''), true);
+  assert.equal(matchesNoteFilters(note, '工程', ''), true);
+  assert.equal(matchesNoteFilters(note, '摄影', ''), false);
+  assert.equal(matchesNoteFilters(note, '工程', 'astro 模块'), true);
+  assert.equal(matchesNoteFilters(note, '工程', 'astro rust'), false);
 });

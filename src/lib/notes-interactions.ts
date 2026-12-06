@@ -1,12 +1,21 @@
 /**
  * Client-side interactions for the Notes (随手记) page:
  * - Tag filter tabs and inline tag pills synced with `?tag=` URL param
+ * - Instant keyword search synced with `?q=` URL param
+ * - Progressive "Load More" pagination (auto-expands for hash anchors)
  * - Native ImageLightbox launch for 1–9 image grids with FLIP origin geometry
  * - Copy anchor permalink with status feedback
  */
 
+import { DEFAULT_NOTES_PAGE_SIZE, matchesNoteFilters } from '@lib/content/notes-utils';
 import type { LightboxOrigin } from '@lib/lightbox-flip';
 import type { ImageLightboxData } from '@store/modal';
+
+interface NotesFilterState {
+  tag: string;
+  query: string;
+  limit: number;
+}
 
 function captureOrigin(button: HTMLElement): LightboxOrigin | undefined {
   const img = button.querySelector<HTMLImageElement>('img');
@@ -20,29 +29,69 @@ function captureOrigin(button: HTMLElement): LightboxOrigin | undefined {
   };
 }
 
-function applyTagFilter(root: HTMLElement, selectedTag: string, syncUrl: boolean): void {
-  const cards = root.querySelectorAll<HTMLElement>('[data-note-card]');
-  let visibleCount = 0;
+function applyNotesView(root: HTMLElement, state: NotesFilterState, syncUrl: boolean): void {
+  const cards = [...root.querySelectorAll<HTMLElement>('[data-note-card]')];
+  const matchedCards: HTMLElement[] = [];
 
   for (const card of cards) {
     const tags = (card.dataset.noteTags ?? '').split('|').filter(Boolean);
-    const matched = !selectedTag || tags.includes(selectedTag);
-    card.hidden = !matched;
-    if (matched) visibleCount += 1;
+    const searchText = card.dataset.noteSearch ?? '';
+    if (matchesNoteFilters({ tags, searchText }, state.tag, state.query)) {
+      matchedCards.push(card);
+    } else {
+      card.hidden = true;
+    }
+  }
+
+  // If the URL targets a specific note anchor beyond the current page limit, reveal through it
+  const targetHash = window.location.hash.replace(/^#/, '');
+  let effectiveLimit = state.limit;
+  if (targetHash) {
+    const anchorIndex = matchedCards.findIndex((card) => card.id === targetHash);
+    if (anchorIndex >= effectiveLimit) {
+      effectiveLimit = anchorIndex + 1;
+      state.limit = effectiveLimit;
+    }
+  }
+
+  let shownCount = 0;
+  for (let i = 0; i < matchedCards.length; i += 1) {
+    const visible = i < effectiveLimit;
+    matchedCards[i].hidden = !visible;
+    if (visible) shownCount += 1;
   }
 
   for (const btn of root.querySelectorAll<HTMLButtonElement>('[data-note-tag-filter]')) {
-    const isActive = (btn.dataset.noteTagFilter ?? '') === selectedTag;
+    const isActive = (btn.dataset.noteTagFilter ?? '') === state.tag;
     btn.setAttribute('aria-pressed', String(isActive));
   }
 
+  const pagination = root.querySelector<HTMLElement>('[data-notes-pagination]');
+  if (pagination) {
+    const hasMore = shownCount < matchedCards.length;
+    pagination.hidden = !hasMore;
+    const status = pagination.querySelector<HTMLElement>('[data-notes-status]');
+    const template = pagination.dataset.showingTemplate ?? '{shown} / {total}';
+    if (status) {
+      status.textContent = template.replace('{shown}', String(shownCount)).replace('{total}', String(matchedCards.length));
+    }
+  }
+
   const empty = root.querySelector<HTMLElement>('[data-notes-empty]');
-  if (empty) empty.hidden = visibleCount > 0;
+  if (empty) {
+    const isFiltered = Boolean(state.tag || state.query.trim());
+    empty.hidden = matchedCards.length > 0;
+    empty.textContent = isFiltered
+      ? (empty.dataset.noMatchText ?? empty.textContent)
+      : (empty.dataset.emptyText ?? empty.textContent);
+  }
 
   if (syncUrl) {
     const url = new URL(window.location.href);
-    if (selectedTag) url.searchParams.set('tag', selectedTag);
+    if (state.tag) url.searchParams.set('tag', state.tag);
     else url.searchParams.delete('tag');
+    if (state.query.trim()) url.searchParams.set('q', state.query.trim());
+    else url.searchParams.delete('q');
     window.history.replaceState(null, '', url.toString());
   }
 }
@@ -52,9 +101,25 @@ export function setupNotesPage(): void {
   if (!root || root.dataset.notesReady === 'true') return;
   root.dataset.notesReady = 'true';
 
-  // Restore initial tag filter from URL query string
-  const initialTag = new URL(window.location.href).searchParams.get('tag') ?? '';
-  if (initialTag) applyTagFilter(root, initialTag, false);
+  const pageSize = Math.max(1, Number(root.dataset.pageSize) || DEFAULT_NOTES_PAGE_SIZE);
+  const url = new URL(window.location.href);
+  const state: NotesFilterState = {
+    tag: url.searchParams.get('tag') ?? '',
+    query: url.searchParams.get('q') ?? '',
+    limit: pageSize,
+  };
+
+  const searchInput = root.querySelector<HTMLInputElement>('[data-notes-search]');
+  if (searchInput) {
+    if (state.query) searchInput.value = state.query;
+    searchInput.addEventListener('input', () => {
+      state.query = searchInput.value;
+      state.limit = pageSize;
+      applyNotesView(root, state, true);
+    });
+  }
+
+  applyNotesView(root, state, false);
 
   root.addEventListener('click', async (event) => {
     const target = event.target as Element | null;
@@ -63,13 +128,22 @@ export function setupNotesPage(): void {
     const tagButton = target?.closest<HTMLButtonElement>('[data-note-tag-filter]');
     if (tagButton && root.contains(tagButton)) {
       const nextTag = tagButton.dataset.noteTagFilter ?? '';
-      const currentTag = new URL(window.location.href).searchParams.get('tag') ?? '';
-      const resolved = nextTag && nextTag === currentTag && tagButton.classList.contains('note-tag-chip') ? '' : nextTag;
-      applyTagFilter(root, resolved, true);
+      const resolved = nextTag && nextTag === state.tag && tagButton.classList.contains('note-tag-chip') ? '' : nextTag;
+      state.tag = resolved;
+      state.limit = pageSize;
+      applyNotesView(root, state, true);
       return;
     }
 
-    // 2. Image grid lightbox trigger
+    // 2. Load More pagination
+    const loadMoreButton = target?.closest<HTMLButtonElement>('[data-notes-load-more]');
+    if (loadMoreButton && root.contains(loadMoreButton)) {
+      state.limit += pageSize;
+      applyNotesView(root, state, false);
+      return;
+    }
+
+    // 3. Image grid lightbox trigger
     const mediaButton = target?.closest<HTMLButtonElement>('[data-note-media-item]');
     if (mediaButton && root.contains(mediaButton)) {
       const gallery = mediaButton.closest<HTMLElement>('[data-note-gallery]');
@@ -93,13 +167,13 @@ export function setupNotesPage(): void {
       return;
     }
 
-    // 3. Copy note anchor permalink
+    // 4. Copy note anchor permalink
     const copyButton = target?.closest<HTMLButtonElement>('[data-note-copy-link]');
     if (copyButton && root.contains(copyButton)) {
       const hash = copyButton.dataset.noteCopyLink ?? '';
-      const url = new URL(hash, window.location.href).href;
+      const permalink = new URL(hash, window.location.href).href;
       try {
-        await navigator.clipboard.writeText(url);
+        await navigator.clipboard.writeText(permalink);
         copyButton.dataset.copied = 'true';
         copyButton.title = copyButton.dataset.copiedLabel ?? copyButton.title;
         window.setTimeout(() => {

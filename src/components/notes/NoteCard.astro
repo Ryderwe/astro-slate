@@ -2,7 +2,13 @@
 import { render } from 'astro:content';
 import ResponsiveImage from '@components/common/ResponsiveImage.astro';
 import { siteConfig } from '@constants/site-config';
-import { formatNoteAnchorId, getNoteImageGridLayout, normalizeNoteImages } from '@lib/content/notes-utils';
+import {
+  extractNoteExcerpt,
+  formatNoteAnchorId,
+  getNoteImageGridLayout,
+  normalizeNoteImages,
+  normalizeNoteLink,
+} from '@lib/content/notes-utils';
 import { displayDate } from '@lib/date';
 import { getLqipStyle } from '@lib/lqip';
 import { Icon } from 'astro-icon/components';
@@ -18,12 +24,25 @@ const { note, locale } = Astro.props;
 const { Content } = await render(note);
 const images = normalizeNoteImages(note.data.images);
 const gridLayout = getNoteImageGridLayout(images.length);
+const sharedLink = normalizeNoteLink(note.data.link);
 const anchorId = formatNoteAnchorId(note.id);
 const avatar = siteConfig.avatar ?? '/img/avatar.webp';
 const tags = (note.data.tags ?? []).map((tag) => tag.trim()).filter(Boolean);
 const isDraft = import.meta.env.DEV && note.data.draft === true;
 const copyLabel = t(locale, 'notes.copyLink');
 const copiedLabel = t(locale, 'common.copied');
+const searchText = [
+  extractNoteExcerpt(note.body, 400),
+  ...tags,
+  note.data.mood ?? '',
+  note.data.location ?? '',
+  sharedLink?.title ?? '',
+  sharedLink?.description ?? '',
+  sharedLink?.site ?? '',
+]
+  .filter(Boolean)
+  .join(' ')
+  .toLowerCase();
 ---
 
 <article
@@ -31,6 +50,7 @@ const copiedLabel = t(locale, 'common.copied');
   class="note-card motion-reveal"
   data-note-card
   data-note-tags={tags.join('|')}
+  data-note-search={searchText}
 >
   <div class="note-avatar" style={getLqipStyle(avatar)}>
     <ResponsiveImage
@@ -107,6 +127,25 @@ const copiedLabel = t(locale, 'common.copied');
           </button>
         ))}
       </div>
+    )}
+
+    {sharedLink && (
+      <a
+        href={sharedLink.url}
+        class="note-link-card"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="note-link-icon" aria-hidden="true">
+          <Icon name="ri:link-m" class="size-4" />
+        </span>
+        <span class="note-link-content">
+          <span class="note-link-title">{sharedLink.title}</span>
+          {sharedLink.description && <span class="note-link-desc">{sharedLink.description}</span>}
+          <span class="note-link-site">{sharedLink.site}</span>
+        </span>
+        <Icon name="ri:arrow-right-up-line" class="note-link-arrow size-4" aria-hidden="true" />
+      </a>
     )}
 
     {(note.data.location || tags.length > 0) && (

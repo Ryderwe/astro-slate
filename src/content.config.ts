@@ -85,6 +85,16 @@ const noteImageSchema = z.union([
   }),
 ]);
 
+const noteLinkSchema = z.union([
+  z.string(),
+  z.object({
+    url: z.string(),
+    title: z.string().optional(),
+    description: z.string().optional(),
+    site: z.string().optional(),
+  }),
+]);
+
 const notesCollection = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/notes' }),
   schema: z.object({
@@ -93,6 +103,7 @@ const notesCollection = defineCollection({
     tags: z.array(z.string()).optional(),
     location: z.string().optional(),
     mood: z.string().optional(),
+    link: noteLinkSchema.optional(),
     pinned: z.boolean().optional(),
     draft: z.boolean().optional(),
   }) satisfies z.ZodType<NoteSchema, unknown>,

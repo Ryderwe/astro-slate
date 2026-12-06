@@ -467,6 +467,10 @@ export const uiStrings = {
   'notes.latestAria': '최신 기록 보기',
   'notes.imageOnly': '사진을 공유했습니다',
   'notes.photoCount': '사진 {count}장',
+  'notes.searchPlaceholder': '기록 검색…',
+  'notes.loadMore': '더 보기',
+  'notes.showingCount': '{total}개 중 {shown}개 표시',
+  'notes.noMatch': '일치하는 기록이 없습니다',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': '모먼트',
