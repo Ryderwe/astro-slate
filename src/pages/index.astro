@@ -4,16 +4,17 @@ import LatestNoteTicker from '@components/notes/LatestNoteTicker.astro';
 import PostList from '@components/post/PostList.astro';
 import Cover from '@components/ui/cover/Cover.astro';
 import { CONTENT_PADDING, PAGINATION } from '@constants/layout';
-import { seoConfig, siteConfig } from '@constants/site-config';
+import { seoConfig, siteConfig, socialConfig } from '@constants/site-config';
 import Layout from '@layouts/Layout.astro';
 import TwoColumnLayout from '@layouts/TwoColumnLayout.astro';
 import { getHomePagePosts } from '@lib/content';
 import { toPostCardDataList } from '@lib/content/transforms';
+import { buildWebsiteJsonLd } from '@lib/seo/structured-data';
 import type { Page } from 'astro';
 import type { BlogPost } from 'types/blog';
 import CategoryCards from '@/components/post/CategoryCards.astro';
 import Divider from '@/components/ui/divider';
-import { defaultLocale, localizedPath, t } from '@/i18n';
+import { defaultLocale, getHtmlLang, localizedPath, t } from '@/i18n';
 
 interface Props {
   locale?: string;
@@ -53,9 +54,24 @@ const page: Page<BlogPost> = {
     last: `${postsBaseUrl}/${Math.ceil(totalRegularPosts / pageSize)}`,
   },
 };
+const siteUrl = Astro.site?.href ?? siteConfig.site;
+const authorImage = siteConfig.avatar && Astro.site ? new URL(siteConfig.avatar, Astro.site).href : undefined;
+const sameAs = Object.values(socialConfig)
+  .map((item) => item?.url)
+  .filter((url): url is string => Boolean(url));
+const websiteJsonLd = buildWebsiteJsonLd({
+  siteUrl,
+  siteName: siteConfig.title,
+  description: seoConfig.description,
+  inLanguage: getHtmlLang(locale),
+  authorName: siteConfig.author ?? siteConfig.name,
+  authorImage,
+  sameAs,
+});
 ---
 
 <Layout locale={locale} title={seoConfig.title}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />
   <TwoColumnLayout>
     <Cover slot="cover" />
     <HomeSider slot="sider" />

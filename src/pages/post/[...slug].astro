@@ -28,16 +28,17 @@ import {
 import { colophonItemsAt } from '@lib/content/colophon';
 import { getPostColophon } from '@lib/content/post-colophon';
 import { getLocalEditorHref, getPostSourceFilename, getPostSourcePath, isPostSourcePublic } from '@lib/content/post-source';
-import { getAdjacentSeriesPosts } from '@lib/content/posts';
+import { getAdjacentSeriesPosts, getPostReadingTime } from '@lib/content/posts';
 import { toPostRef } from '@lib/content/transforms';
 import { displayDate, formatForSeo } from '@lib/date';
 import { encodeSlug } from '@lib/route';
 import { getPostOgImagePath } from '@lib/seo/og-card';
 import { getOgImageUrl } from '@lib/seo/og-image';
+import { buildBlogPostingJsonLd } from '@lib/seo/structured-data';
 import { Icon } from 'astro-icon/components';
 import { Comment } from '@/components/comment';
 import PostMarkdownActions from '@/components/post/PostMarkdownActions';
-import { defaultLocale, getLocaleLabel, localizedPath, t } from '@/i18n';
+import { defaultLocale, getHtmlLang, getLocaleLabel, localizedPath, t } from '@/i18n';
 import { extractTextFromMarkdown } from '@/lib/sanitize';
 import { postRoute } from '../_shared/routes';
 
@@ -84,25 +85,30 @@ const ogImage = getOgImageUrl(post?.data.cover ?? generatedOgPath, Astro.site);
 const categoryKeywords = categories?.length ? categories.flat() : [];
 const postKw = postKeywords?.length ? postKeywords : [...tags, ...categoryKeywords];
 const keywords = [...new Set([...postKw, ...(siteConfig.keywords ?? [])])] as string[];
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: title,
-  description: finalDescription,
-  keywords,
-  author: {
-    '@type': 'Person',
-    name: siteConfig.author ?? siteConfig.name,
-    url: Astro.site,
-  },
-  datePublished: formatForSeo(date),
-  ...(post.data.updated && { dateModified: formatForSeo(post.data.updated) }),
-  ...(ogImage && { image: ogImage }),
-  mainEntityOfPage: Astro.url.href,
-};
-
 const categoryArr = getCategoryArr(categories?.[0]);
 const categoryStr = categoryArr?.length ? ` | ${categoryArr.map((c) => translateCategoryName(c, locale)).join(' / ')}` : '';
+const articleSection = categoryArr?.length ? translateCategoryName(categoryArr[0], locale) : undefined;
+const authorName = siteConfig.author ?? siteConfig.name;
+const authorImage = siteConfig.avatar && Astro.site ? new URL(siteConfig.avatar, Astro.site).href : undefined;
+const publishedIso = formatForSeo(date);
+const modifiedIso = post.data.updated ? formatForSeo(post.data.updated) : undefined;
+const wordCount = getPostReadingTime(post).words;
+const pageUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+const jsonLd = buildBlogPostingJsonLd({
+  headline: title,
+  description: finalDescription,
+  url: pageUrl,
+  siteUrl: Astro.site?.href ?? siteConfig.site,
+  inLanguage: getHtmlLang(locale),
+  authorName,
+  authorImage,
+  datePublished: publishedIso,
+  dateModified: modifiedIso,
+  image: ogImage,
+  keywords,
+  articleSection,
+  wordCount,
+});
 
 // Generate breadcrumb data for categories (translated for current locale)
 const breadcrumbCategories = [];
@@ -192,7 +198,18 @@ if (post.data.description) {
   post={post}
   canonical={canonicalUrl}
   keywords={keywords}
-  openGraph={{ type: 'article', ...(!post.data.cover && { image: generatedOgPath }) }}
+  openGraph={{
+    type: 'article',
+    ...(!post.data.cover && { image: generatedOgPath }),
+    imageAlt: title,
+    article: {
+      publishedTime: publishedIso,
+      ...(modifiedIso && { modifiedTime: modifiedIso }),
+      authors: [authorName],
+      ...(articleSection && { section: articleSection }),
+      ...(tags.length > 0 && { tags }),
+    },
+  }}
 >
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />

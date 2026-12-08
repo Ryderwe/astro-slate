@@ -17,7 +17,9 @@ import {
   responsiveImageQuality,
   wideHeroMedia,
 } from '@lib/responsive-image';
+import { OG_CARD_HEIGHT, OG_CARD_WIDTH } from '@lib/seo/og-card';
 import { getOgImageUrl } from '@lib/seo/og-image';
+import { toOpenGraphLocale } from '@lib/seo/structured-data';
 import { SEO } from 'astro-seo';
 import { defaultLocale, getAlternateUrl, getHtmlLang, isI18nEnabled, localeList, localizedPath } from '@/i18n';
 
@@ -29,8 +31,25 @@ const resolveAbsoluteUrl = (value: string | undefined) => (value ? new URL(value
 const ogImage = resolveAbsoluteUrl(openGraph?.image) ?? getOgImageUrl(meta.coverImage, Astro.site);
 const ogTitle = openGraph?.title ?? title;
 const ogDescription = openGraph?.description ?? description;
-const canonicalHref = meta.canonical ?? Astro.url.href;
+const ogImageAlt = openGraph?.imageAlt ?? ogTitle;
+const isStandardOgCard = Boolean(ogImage && (ogImage.includes('/og/') || ogImage.endsWith('/img/og-default.png')));
+const ogImageWidth = openGraph?.imageWidth ?? (isStandardOgCard ? OG_CARD_WIDTH : undefined);
+const ogImageHeight = openGraph?.imageHeight ?? (isStandardOgCard ? OG_CARD_HEIGHT : undefined);
+const canonicalHref = meta.canonical ?? new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 const ogUrl = resolveAbsoluteUrl(openGraph?.url) ?? canonicalHref;
+const ogLocale = toOpenGraphLocale(getHtmlLang(locale));
+const robotDirectives = (robots ?? '')
+  .toLowerCase()
+  .split(/[\s,]+/)
+  .filter(Boolean);
+const robotDirectiveSet = new Set(robotDirectives);
+const noindex = robotDirectiveSet.has('noindex');
+const nofollow = robotDirectiveSet.has('nofollow');
+const noarchive = robotDirectiveSet.has('noarchive');
+const nocache = robotDirectiveSet.has('nocache');
+const robotsExtras = robotDirectives
+  .filter((token) => !['index', 'noindex', 'follow', 'nofollow', 'noarchive', 'nocache'].includes(token))
+  .join(', ');
 
 const keywords = meta.keywords || siteConfig.keywords || [siteConfig.title];
 const rssFeeds = meta.rssFeeds ?? [
@@ -63,7 +82,10 @@ const portraitHero =
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+<link rel="sitemap" href="/sitemap-index.xml" />
 <meta name="generator" content={Astro.generator} />
 {heroImages.length > 0 && <link rel="preload" as="image" type="image/avif" media={portraitHero ? wideHeroMedia : undefined} imagesrcset={heroImages.map(({ width, image }) => `${image.src} ${width}w`).join(', ')} imagesizes="100vw" fetchpriority="high" />}
 {portraitHero && <link rel="preload" as="image" type="image/avif" media={portraitHeroMedia} href={portraitHero.src} imagesrcset={portraitHero.srcSet.attribute} fetchpriority="high" />}
@@ -75,6 +97,11 @@ const portraitHero =
   title={title}
   description={description}
   canonical={canonicalHref}
+  noindex={noindex}
+  nofollow={nofollow}
+  noarchive={noarchive}
+  nocache={nocache}
+  robotsExtras={robotsExtras || undefined}
   openGraph={{
     basic: {
       title: ogTitle,
@@ -83,15 +110,24 @@ const portraitHero =
       url: ogUrl,
     },
     optional: {
-      siteName: siteConfig.name,
+      siteName: siteConfig.title,
       description: ogDescription,
+      locale: ogLocale,
     },
+    ...(ogImage && {
+      image: {
+        alt: ogImageAlt,
+        ...(ogImageWidth && { width: ogImageWidth }),
+        ...(ogImageHeight && { height: ogImageHeight }),
+      },
+    }),
+    ...(openGraph?.article && { article: openGraph.article }),
   }}
   twitter={{
     card: ogImage ? 'summary_large_image' : 'summary',
     title: ogTitle,
     description: ogDescription,
-    ...(ogImage && { image: ogImage }),
+    ...(ogImage && { image: ogImage, imageAlt: ogImageAlt }),
   }}
   extend={{
     meta: [{ name: 'author', content: siteConfig.author || '' }],
@@ -99,7 +135,6 @@ const portraitHero =
 />
 {/* astro-seo 暂不支持管理 keywords */}
 <meta name="keywords" content={keywords.join(', ')} />
-{robots && <meta name="robots" content={robots} />}
 
 {rssFeeds.map((feed) => (
   <link rel="alternate" type="application/rss+xml" title={feed.title} href={feed.href} />

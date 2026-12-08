@@ -254,7 +254,29 @@ export default defineConfig({
       },
     },
     react(),
-    sitemap(),
+    sitemap({
+      filter: (page) => {
+        const pathname = new URL(page).pathname.replace(/\/+$/, '') || '/';
+        const normalized = pathname.replace(new RegExp(`^/(?:${enabledI18nLocales.join('|')})(?=/|$)`), '') || '/';
+        if (normalized === '/404' || normalized === '/posts') return false;
+        if (!yamlConfig.bangumi?.userId && normalized === '/bangumi') return false;
+        return true;
+      },
+      serialize: (item) => {
+        const pathname = new URL(item.url).pathname.replace(/\/+$/, '') || '/';
+        const normalized = pathname.replace(new RegExp(`^/(?:${enabledI18nLocales.join('|')})(?=/|$)`), '') || '/';
+        if (normalized === '/') {
+          return { ...item, changefreq: 'daily', priority: 1.0 };
+        }
+        if (normalized.startsWith('/post/')) {
+          return { ...item, changefreq: 'monthly', priority: 0.8 };
+        }
+        if (['/notes', '/projects', '/reading', '/about', '/now', '/uses'].includes(normalized)) {
+          return { ...item, changefreq: 'weekly', priority: 0.7 };
+        }
+        return { ...item, changefreq: 'weekly', priority: 0.5 };
+      },
+    }),
     icon({
       include: Object.fromEntries(BUNDLED_ICON_SETS.map((set) => [set, ['*']])),
     }),

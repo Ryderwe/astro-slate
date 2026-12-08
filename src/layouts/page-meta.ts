@@ -5,13 +5,25 @@
  * hreflang, RSS links); pages only describe *what* the page is.
  */
 
+export interface PageOpenGraphArticle {
+  publishedTime?: string;
+  modifiedTime?: string;
+  authors?: string[];
+  section?: string;
+  tags?: string[];
+}
+
 export interface PageOpenGraph {
   title?: string;
   description?: string;
   /** Relative paths are resolved against `Astro.site`. */
   image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   type?: 'website' | 'article';
   url?: string;
+  article?: PageOpenGraphArticle;
 }
 
 export interface RssFeedLink {
