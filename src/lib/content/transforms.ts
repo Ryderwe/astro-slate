@@ -10,6 +10,7 @@ import type { BlogPost, PostCardMark } from '@/types/blog';
 import { colophonItemsAt } from './colophon';
 import { getPostLocale, getPostSlug } from './locale';
 import { getPostColophon } from './post-colophon';
+import { resolvePostCover } from './post-cover';
 import { getPostDescriptionWithSummary, getPostLastCategory, getPostReadingTime } from './posts';
 
 /**
@@ -46,7 +47,7 @@ const fieldExtractors: { [K in keyof PostFieldMap]: (post: BlogPost, locale: str
   link: (p) => p.data?.link,
   title: (p) => p.data.title,
   date: (p) => p.data.date,
-  cover: (p) => p.data?.cover,
+  cover: (p) => resolvePostCover(p),
   tags: (p) => p.data?.tags,
   categories: (p) => p.data?.categories,
   draft: (p) => p.data?.draft,
